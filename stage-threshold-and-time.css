@@ -1,0 +1,59 @@
+/* The last diary opens at home. Both paragraphs are on the same leaf,
+   with the window visible on screen beside the page. */
+@media (min-width: 761px) {
+  #stage .slide.folio-diary.at-22 {
+    --leaf: #eee2c8;
+    --diary-ink: #293d33;
+    justify-items: end;
+    padding: clamp(25px,5vh,62px) clamp(28px,6.5vw,110px);
+  }
+  #stage .at-22 .diary-room img {
+    scale: 1;
+    filter: brightness(.73) saturate(.69);
+    object-position: 39% 57%;
+  }
+  #stage .at-22 .diary-room::after {
+    background: linear-gradient(90deg,#30221124 8%,#3f302177 59%,#131a15ce);
+  }
+  #stage .at-22 .diary-desk-surface { display: none; }
+  #stage .at-22 .diary-volume {
+    width: min(53vw,740px);
+    margin: 0;
+    display: block;
+    background: #e7d6b8;
+    border-radius: 2px 10px 7px 2px;
+    transform: rotate(1.35deg);
+    box-shadow: 0 3px 0 #b7a37c,0 7px 0 #342d1f,5px 25px 62px #100d0882;
+  }
+  #stage .at-22 .diary-volume::before {
+    inset: 1% 100% 3% auto;
+    width: .45rem;
+    border-radius: 5px 0 0 2px;
+    background: repeating-linear-gradient(170deg,#5e6a54 0 1px,#364735 2px 4px);
+    box-shadow: none;
+  }
+  #stage .at-22 .diary-volume::after {
+    background: url("./assets/clinic-paper-fibres.webp") 0 0 / 280px repeat;
+    opacity: .92;
+  }
+  #stage .at-22 .diary-facing-leaf::after { content: none; }
+  #stage .at-22 .diary-volume :is(.diary-facing-leaf,.diary-writing) {
+    box-shadow: none;
+    background:
+      linear-gradient(91deg,#ceb98d91,transparent 3.4%,#fcf5df64 67%,#b9a07834),
+      var(--leaf);
+  }
+  #stage .at-22 .diary-facing-leaf {
+    padding: clamp(25px,5.1vh,60px) clamp(28px,4.9vw,86px) 0;
+    border-radius: 0 9px 0 0;
+  }
+  #stage .at-22 .diary-facing-leaf .kicker { font-size: clamp(1.45rem,2.25vw,2.1rem); margin: 0 0 .2em; }
+  #stage .at-22 .diary-facing-leaf .leaf-heading h1 { font-size: clamp(2.2rem,4.9vw,5.4rem); max-width: none; }
+  #stage .at-22 .diary-facing-leaf .diary-date { font-size: clamp(1.26rem,2.15vw,2rem); margin-top: .45em; }
+  #stage .at-22 .diary-writing {
+    padding: .45em clamp(28px,4.9vw,86px) clamp(24px,5.1vh,60px);
+    border-radius: 0 0 7px 0;
+    font-size: clamp(1.8rem,min(3.05vw,5.5vh),3.15rem);
+    line-height: .94;
+  }
+}

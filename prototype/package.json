@@ -1,0 +1,1 @@
+{"name":"three-day-clinic","private":true,"type":"module","scripts":{"test":"node --test model.test.js","start":"python3 -m http.server 4188 --bind 127.0.0.1"}}

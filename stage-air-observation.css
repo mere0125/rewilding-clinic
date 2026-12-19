@@ -1,0 +1,188 @@
+/* Front of house first, an architectural route key at its edge. The technical
+   inset shows common recirculation and alternative filter/service choices. */
+#stage .slide.at-14 {
+  --ward-fresh: #577768;
+  --ward-return: #385b70;
+  --ward-filter: #437653;
+  --ward-bypass: #986838;
+  display: grid;
+  align-items: stretch;
+  align-content: center;
+  grid-template-columns: minmax(0, 1.72fr) minmax(284px,1fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(17px,2.2vw,38px);
+  row-gap: clamp(12px,2.8vh,30px);
+  padding: clamp(17px,4vh,55px) clamp(19px,3.4vw,70px);
+  background:
+    radial-gradient(ellipse at 22% 72%, #394f43 0%, #21352b 47%, #152620 77%);
+  color: #eee9d8;
+}
+#stage .slide.at-14 > .leaf-heading {
+  grid-column: 1/-1;
+}
+#stage .at-14 > .leaf-heading h1 {
+  letter-spacing: -.043em;
+  font-size: clamp(2.4rem,4.9vw,5.6rem);
+}
+#stage .at-14 > .leaf-heading .kicker {
+  color: #bacfb8;
+}
+.at-14 .air-observation {
+  position: relative;
+  align-self: stretch;
+  min-width: 0;
+  min-height: clamp(260px, 64vh, 660px);
+  overflow: hidden;
+  border: 1px solid #849e8c;
+  background: #263530;
+  box-shadow: 5px 7px #12241d, 0 20px 45px #0006;
+  isolation: isolate;
+}
+.at-14 .air-observation .photograph,
+.at-14 .air-observation .air-live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.at-14 .air-observation .photograph {
+  margin: 0;
+  background: #263530;
+}
+.at-14 .air-observation .photograph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+.at-14 .air-live {
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+.at-14 .air-live.is-ready {
+  opacity: 1;
+}
+.at-14 .air-inspection {
+  align-self: stretch;
+  display: grid;
+  align-content: space-between;
+  min-width: 0;
+  gap: clamp(12px,2.4vh,29px);
+}
+.at-14 .air-notes {
+  display: grid;
+  min-width: 0;
+  gap: clamp(.4rem,1.4vh,1rem);
+}
+.at-14 .air-notes .caption-group {
+  margin: 0;
+}
+#stage .at-14 .air-notes .label {
+  font-size: clamp(1.05rem,1.76vw,1.9rem);
+  color: #d0e4c5;
+}
+#stage .at-14 .air-notes .caption-group:last-child .label {
+  color: #efd0a9;
+}
+#stage .at-14 .air-notes p {
+  font-size: clamp(.91rem,min(1.31vw,2.7vh),1.28rem);
+  margin: .2rem 0 0;
+  line-height: 1.25;
+  color: #f0ecdc;
+}
+.at-14 .air-flow-figure {
+  margin: 0;
+  width: 100%;
+  background: #ece9d9;
+  border: 1px solid #b3bba2;
+  box-shadow: 3px 4px #10291e,0 12px 26px #0f211c73;
+}
+.at-14 .ward-flow-sheet {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  font-family: var(--type);
+}
+.at-14 .ward-paper { fill: #ece9d9; }
+.at-14 .ward-envelope { stroke: #8b9c83; stroke-width: 1.2; fill: #e3e6d2; }
+.at-14 .ward-construction { stroke: #8a9680; stroke-width: 1.05; }
+.at-14 .ward-ambient-flow { stroke: var(--ward-fresh); stroke-width: 2.5; stroke-dasharray: 4 5; }
+.at-14 .ward-room-flow { stroke: var(--ward-return); stroke-width: 3; }
+.at-14 .ward-root-flow { stroke: var(--ward-filter); stroke-width: 3; }
+.at-14 .ward-bypass-flow { stroke: var(--ward-bypass); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.at-14 .ward-flow-tips { stroke-width: 2.2; }
+.at-14 .ambient-tip { stroke: var(--ward-fresh); }
+.at-14 .room-tip { stroke: var(--ward-return); }
+.at-14 .root-tip { stroke: var(--ward-filter); }
+.at-14 .bypass-tip { stroke: var(--ward-bypass); }
+.at-14 .ward-damper { stroke: #455c4d; fill: #e0e4cb; stroke-width: 1.8; }
+.at-14 .ward-tiny-labels,
+.at-14 .ward-flow-key {
+  fill: #25382d;
+  font-size: 15px;
+}
+.at-14 .ward-tiny-labels { font-weight: 650; }
+.at-14 .ward-pulse {
+  stroke: #fffde2;
+  stroke-width: 1.5;
+  opacity: .87;
+  stroke-dasharray: 5 19;
+  animation: ward-flow-progress 1.95s linear infinite;
+}
+.at-14 .pulse-fresh { stroke-width: 1.2; stroke: #bbdbc1; }
+.at-14 .pulse-root { stroke: #c9eca4; }
+@keyframes ward-flow-progress { to { stroke-dashoffset: -48; } }
+
+@media (max-width: 760px) {
+  #stage .slide.at-14 { grid-template-columns: minmax(0,1fr); }
+  #stage .at-14 .air-observation { min-height: max(36vh, 233px); }
+  #stage .at-14 .air-inspection { gap: 19px; }
+}
+@media (max-height:630px) and (min-width:761px) {
+  #stage .slide.at-14 { row-gap: 10px; }
+  .at-14 .air-observation { min-height: 62vh; }
+  .at-14 .air-inspection { gap: 9px; }
+  .at-14 .air-notes { gap: .35rem; }
+  #stage .at-14 .air-notes .label { font-size: clamp(1rem,1.6vw,1.7rem); }
+  #stage .at-14 .air-notes p { font-size: clamp(.86rem,1.16vw,1.16rem); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .at-14 .ward-pulse { animation: none; opacity: 0; }
+  .at-14 .air-live { transition: none; }
+}
+
+/* The wall-mounted diagram switches only after the visible dampers do.
+   Outside and common recirculated air retain their separate indicators. */
+.at-14 .pulse-bypass {
+  stroke: #fff0b9;
+  opacity: 0;
+}
+.at-14 .ward-root-flow {
+  transition: opacity .65s ease;
+}
+.at-14 .ward-bypass-flow {
+  opacity: .86;
+  transition: stroke-width .65s ease;
+}
+.at-14[data-air-route="bypass"] .ward-root-flow {
+  opacity: .36;
+}
+.at-14[data-air-route="bypass"] .pulse-root {
+  opacity: 0;
+}
+.at-14[data-air-route="bypass"] .ward-bypass-flow {
+  stroke-width: 3.4;
+  stroke-dasharray: none;
+  opacity: 1;
+}
+.at-14[data-air-route="bypass"] .pulse-bypass {
+  opacity: .94;
+}
+@media (prefers-reduced-motion:reduce) {
+  .at-14[data-air-route="bypass"] .pulse-bypass { opacity:0; }
+}

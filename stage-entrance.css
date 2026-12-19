@@ -1,0 +1,103 @@
+/* A single camera looks into the same glazed building as the reception shot. */
+#stage .at-01, #stage .at-02 { background: #101a18; }
+.at-01 .entrance-view > .photograph img { object-position: 62% 53%; }
+.at-01 .entrance-view::after {
+  background: linear-gradient(0deg,#0e1716ad,transparent 31%);
+}
+.at-01 .entrance-view.visit-ready::after { background: none; }
+.entrance-view[data-orbit] { cursor: grab; touch-action: none; user-select: none; }
+.entrance-view[data-orbit][data-dragging] { cursor: grabbing; }
+
+#stage .at-01 .entrance-sign {
+  display: grid;
+  align-self: end;
+  width: auto;
+  background: none;
+  box-shadow: none;
+  color: #f7f2e2;
+  padding: 0;
+  margin: 0 clamp(18px,4vw,60px) clamp(28px,5vh,70px);
+  gap: .5rem;
+  pointer-events: none;
+}
+#stage .at-01 .entrance-sign .leaf-heading h1 {
+  color: inherit;
+  font-size: clamp(1.55rem,2.7vw,3.35rem);
+  line-height: 1.02;
+  max-width: none;
+  white-space: normal;
+}
+#stage .at-01 .entrance-sign :is(.opening-subtitle,.opening-credit) {
+  color: #e0e5d8;
+  margin: .37rem 0 0;
+  font-size: clamp(.78rem,1.09vw,1.04rem);
+  line-height: 1.4;
+}
+#stage .at-01 .entrance-sign .opening-credit { color: #c4d1c2; }
+
+@media (min-width: 761px) and (min-aspect-ratio: 4/3) {
+  #stage .at-01 .entrance-view.visit-ready.objects-include-title + .entrance-sign,
+  #stage .at-01 .entrance-view[data-scene-title] + .entrance-sign {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    margin: 0;
+  }
+}
+
+/* The world copy shares one unframed caption area below the reception sightline. */
+#stage .at-02 .street-image::after {
+  background: linear-gradient(0deg,#101a18 0%,#101a18f0 15%,#101a18b0 29%,#101a1800 54%);
+}
+#stage .at-02 .street-caption {
+  background: none;
+  box-shadow: none;
+  padding: clamp(20px,3vh,43px) clamp(22px,4.5vw,82px) clamp(33px,4.6vh,69px);
+  grid-template-columns: minmax(0,1.02fr) minmax(0,1.42fr);
+  gap: clamp(14px,4vw,62px);
+  align-items: end;
+}
+#stage .at-02 .street-caption .leaf-heading h1 {
+  max-width: 16ch;
+  font-size: clamp(1.65rem,min(3.1vw,6vh),3.85rem);
+  line-height: .99;
+}
+#stage .at-02 .street-atlas-title :is(.kicker,.street-small) {
+  color: #d4ddd0;
+  font-size: clamp(.77rem,1.07vw,.98rem);
+  margin-block: .4em;
+}
+#stage .at-02 .street-atlas-notes .caption-group { margin: 0; }
+#stage .at-02 .street-atlas-notes .label {
+  color: #ece5d3;
+  font-size: clamp(1.19rem,1.71vw,1.8rem);
+}
+#stage .at-02 .street-atlas-notes p {
+  color: #e6eadf;
+  margin-block-start: .3rem;
+  font-size: clamp(.89rem,1.12vw,1.14rem);
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  #stage .at-02 .street-caption {
+    grid-template-columns: minmax(0,1fr);
+    grid-row: 2;
+    align-self: end;
+    padding: 1.1rem 1.35rem 3rem;
+    gap: .85rem;
+    background: linear-gradient(0deg,#101a18 77%,#101a18dc 94%,transparent);
+  }
+  #stage .at-02 .street-atlas-notes {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 1.1rem;
+  }
+  #stage .at-02 .street-image::after { background: linear-gradient(0deg,#101a18bb,transparent 47%); }
+  #stage .at-02 .street-caption .leaf-heading h1 { max-width: 22ch; }
+}
+@media (max-width: 405px) {
+  #stage .at-02 .street-atlas-notes { grid-template-columns: minmax(0,1fr); gap: .65rem; }
+}

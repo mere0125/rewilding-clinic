@@ -1,0 +1,120 @@
+.slide.at-10 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(16px,3vh,32px);
+}
+.slide.at-10 .leaf-heading h1 {
+  max-width: none;
+  white-space: nowrap;
+  font-size: clamp(2rem,4.3vw,5.15rem);
+}
+.at-10 .intake-spread {
+  display: grid;
+  grid-template-columns: minmax(190px,.64fr) minmax(0,2.18fr);
+  gap: clamp(17px,3.45vw,53px);
+  align-items: center;
+}
+.at-10 .intake-spread .side-notes { margin: 0; }
+.at-10 .intake-views {
+  display: grid;
+  grid-template:
+    "plan fitting" 1fr
+    "courtyard connectors" 1fr /
+    minmax(0,1.85fr) minmax(0,.85fr);
+  gap: clamp(5px,.8vw,13px);
+  min-width: 0;
+  block-size: min(61vh,690px);
+  background: #19211b;
+}
+.at-10 .intake-views .photograph {
+  min-block-size: 0;
+  overflow: hidden;
+  background: #252e27;
+}
+.at-10 .intake-plan { grid-area: plan; }
+.at-10 .intake-courtyard { grid-area: courtyard; }
+.at-10 .intake-fitting { grid-area: fitting; }
+.at-10 .intake-connectors { grid-area: connectors; }
+.at-10 .intake-plan img, .at-10 .intake-courtyard img { object-fit: contain; }
+.at-10 .intake-fitting img, .at-10 .intake-connectors img { object-position: 52% 54%; }
+
+.at-11 .partner-spread > div:last-child img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.slide.at-23 {
+  background:
+    linear-gradient(118deg,#f0ead8 0%,#e4dfcc 43%,#bbb8a5 100%);
+  color: #302f26;
+}
+.at-23 .reference-study {
+  display: grid;
+  grid-template-columns: minmax(195px,.87fr) minmax(0,2.55fr);
+  gap: clamp(16px,3vw,54px);
+  align-items: center;
+}
+.at-23 .reference-description .kicker {
+  color: #465548;
+  margin-bottom: .52rem;
+}
+.at-23 .reference-description .credited-links {
+  color: #302f26;
+  margin-top: clamp(20px,4.4vh,48px);
+  font-size: clamp(.83rem,1.21vw,1.12rem);
+  line-height: 1.54;
+}
+.at-23 .reference-description .credited-links a {
+  color: #354f41;
+  text-decoration-color: #6b816d;
+}
+.at-23 .reference-contact-sheet {
+  align-items: center;
+  display: grid;
+  grid-template:
+    "anchor detail form" 1fr
+    "anchor detail form" 1fr
+    "anchor detail pigments" 1fr
+    "anchor wrap pigments" 1fr
+    "anchor wrap diagram" 1fr
+    "anchor wrap diagram" 1fr /
+    minmax(0,1.42fr) minmax(0,1fr) minmax(0,.76fr);
+  gap: clamp(5px,.8vw,12px);
+  block-size: min(64vh,650px);
+}
+.at-23 .reference-contact-sheet .photograph {
+  min-block-size: 0;
+  block-size: 100%;
+  background: transparent;
+}
+.at-23 .reference-contact-sheet .photograph:nth-child(1) { grid-area: anchor; }
+.at-23 .reference-contact-sheet .photograph:nth-child(2) { grid-area: detail; }
+.at-23 .reference-contact-sheet .photograph:nth-child(3) { grid-area: form; }
+.at-23 .reference-contact-sheet .photograph:nth-child(4) { grid-area: pigments; }
+.at-23 .reference-contact-sheet .photograph:nth-child(5) { grid-area: wrap; }
+.at-23 .reference-contact-sheet .photograph:nth-child(6) { grid-area: diagram; }
+.at-23 .reference-contact-sheet img {
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px #3d3a273b);
+}
+.at-23 .reference-contact-sheet :nth-child(2) img { object-position: center bottom; }
+.at-23 .reference-contact-sheet :nth-child(5) img { object-position: center top; }
+
+@media (max-width: 670px) {
+  .at-10 .intake-spread { grid-template-columns: 1fr; }
+  .at-10 .intake-views { block-size: clamp(250px,51vh,340px); }
+  .at-23 .reference-study { grid-template-columns: 1fr; }
+  .at-23 .reference-description .credited-links { margin-top: 1rem; }
+  .at-23 .reference-contact-sheet {
+    block-size: auto;
+    grid-template: unset;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .at-23 .reference-contact-sheet .photograph:nth-child(n) {
+    grid-area: auto;
+    aspect-ratio: 1.38;
+  }
+  .at-23 .reference-contact-sheet :nth-child(n) img { object-position: center; }
+}

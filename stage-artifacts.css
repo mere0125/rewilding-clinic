@@ -1,0 +1,149 @@
+/* Lin's book and the working objects at the end of the clinic visit. */
+.slide.folio-diary {
+  --leaf: #f0e7d1;
+  --diary-ink: #182e25;
+}
+
+.slide.folio-diary.at-15 { --leaf: #e7ecdd; }
+.slide.folio-diary.at-21 { --leaf: #f0ead9; }
+.slide.folio-diary.at-22 { --leaf: #efe2c6; }
+
+.folio-diary .diary-desk-surface {
+  background-blend-mode: multiply, normal;
+  border-top: 2px solid #d1ad7740;
+}
+
+.folio-diary:not(.desk-projected) .diary-volume {
+  width: min(100%, 1180px);
+  margin-block-start: 0;
+  transform: rotate(-.65deg);
+  box-shadow: 3px 14px 26px #090d09aa, 12px 32px 60px #100d09a0;
+}
+
+.folio-diary:not(.desk-projected) .diary-volume::before {
+  inset: 2px -7px -9px;
+  background:
+    repeating-linear-gradient(102deg, #e4eee009 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #455746, #1e392f 28%, #223c31 35%, #435541);
+}
+
+.folio-diary:not(.desk-projected) :is(.diary-facing-leaf, .diary-writing) {
+  background-color: var(--leaf);
+  box-shadow: inset 0 -1px #93826188, 0 2px #d9cbaa, 0 4px #ad9a78, 0 6px #ddcfac;
+}
+
+.folio-diary:not(.desk-projected) .diary-facing-leaf {
+  background-image:
+    linear-gradient(90deg, #77614019, transparent 5% 88%, #62503620 94%, #3d342e77 100%),
+    repeating-linear-gradient(92deg, #66533506 0 1px, transparent 2px 5px),
+    linear-gradient(148deg, #fffefa, transparent 65%);
+}
+
+.folio-diary:not(.desk-projected) .diary-writing {
+  background-image:
+    linear-gradient(90deg, #4d3b2959, #66503919 2%, transparent 7% 95%, #71593320),
+    repeating-linear-gradient(88deg, #66533506 0 1px, transparent 2px 5px),
+    linear-gradient(133deg, #fffdf4ba, transparent 65%);
+  font-size: clamp(1.95rem, 3.15vw, 3.45rem);
+  line-height: 1.02;
+}
+
+.folio-diary:not(.desk-projected) .diary-volume::after { opacity: .09; }
+.folio-diary .diary-facing-leaf :is(.kicker, .diary-date) { color: #41594b; }
+.at-08.desk-projected .desk-spread { color: #132820; }
+
+.slide.at-23 {
+  background:
+    radial-gradient(ellipse at 64% 24%, #efe9d4, transparent 70%),
+    linear-gradient(130deg, #eae7d7, #cbcdbb);
+}
+
+.at-23 .reference-study { width: min(100%, 1600px); margin-inline: auto; }
+.at-23 .reference-contact-sheet {
+  gap: clamp(4px, .55vw, 9px);
+  padding: clamp(7px, 1vw, 14px);
+  border: 1px solid #7a8474;
+  background: #35453a;
+  box-shadow: 5px 12px 25px #27382d50;
+}
+
+.at-23 .reference-contact-sheet .photograph {
+  padding: clamp(3px, .6vw, 10px);
+  background: #dbd8c9;
+}
+
+.at-23 .reference-contact-sheet img {
+  object-position: center;
+  filter: drop-shadow(0 2px 2px #171b1466);
+}
+
+.slide.at-23 .reference-description .credited-links { line-height: 1.49; }
+
+.slide.at-24 {
+  color: #f1eddf;
+  background:
+    radial-gradient(ellipse at 50% 37%, #36473d 0, transparent 70%),
+    #1c2923;
+}
+
+.slide.at-24 .kicker { color: #c9d2c2; }
+.at-24 .shot-captions {
+  padding-block: clamp(7px, 1.3vh, 18px);
+  border-block: 1px solid #9bac9870;
+}
+
+.slide.at-24 .shot-captions .blank-frame.planned-shot {
+  padding: clamp(12px, 1.5vw, 24px);
+  border: 1px solid #a9b5a4;
+  color: #253e32;
+  background:
+    linear-gradient(180deg, #f5efe02d, transparent 76%),
+    #f3f1e5;
+  box-shadow: 1px 2px #69796c, 3px 8px 20px #0b15108a;
+}
+
+.at-24 .planned-shot .label { font-size: clamp(1.09rem, 1.77vw, 1.92rem); }
+.at-24 .planned-shot p { line-height: 1.32; }
+
+.slide.at-25 {
+  background:
+    radial-gradient(ellipse at 30% 34%, #526154 0%, transparent 65%),
+    linear-gradient(120deg, #24382f, #12271f 68%);
+}
+
+.at-25 .suit-sample {
+  background:
+    linear-gradient(122deg, #fffefaad, transparent 56%),
+    repeating-linear-gradient(0deg, #404e3f26 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, #404e3f26 0 1px, transparent 1px 26px),
+    #e7e2cb;
+  box-shadow: -2px 3px 0 #909b86, 4px 9px 0 #17241e, 8px 17px 27px #0a1711a1;
+}
+
+.at-25 .suit-sample .sample-textile {
+  background:
+    repeating-linear-gradient(28deg, transparent 0 2px, #223d362d 2px 3px),
+    repeating-linear-gradient(118deg, #4c6b5822 0 1px, transparent 2px 4px),
+    linear-gradient(122deg, #a8b89d 10%, #749782 38%, #9bb79f 58%, #496e5b 94%);
+}
+
+.at-25 .suit-sample .sample-hose {
+  filter: drop-shadow(0 2px 0 #344839a1) drop-shadow(0 -1px 0 #ffffde9a);
+}
+
+.at-25 .worktable-test .ending-reference { color: #d8dfcf; }
+.at-25 .worktable-question { color: #f6efd9; }
+.at-25 .worktable-sequence .caption-group { border-color: #b0beab70; }
+
+@media (max-height: 780px) and (min-width: 731px) {
+  .folio-diary:not(.desk-projected) .diary-writing {
+    padding-block: clamp(27px, 5.4vh, 47px);
+    font-size: clamp(1.8rem, 2.8vw, 2.9rem);
+  }
+}
+
+@media (max-width: 730px) {
+  .folio-diary:not(.desk-projected) .diary-writing {
+    font-size: clamp(1.72rem, 6.35vw, 2.5rem);
+  }
+}

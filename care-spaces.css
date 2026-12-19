@@ -1,0 +1,459 @@
+/* These surfaces belong to the clinic: observation glass, a service section,
+   a fitting bench, the prescription, and the film light table. */
+.slide:is(.at-05, .at-06, .at-07, .at-09, .at-10, .at-11, .at-12, .at-13, .at-14,
+          .at-16, .at-17, .at-18, .at-19, .at-20, .at-23, .at-24, .at-25) {
+  --clinic-night: #171f1c;
+  --clinic-parchment: #e8e6d7;
+  --clinic-green: #c5d5bd;
+  --clinic-amber: #edb783;
+  --room-edge: clamp(20px, 5.1vw, 91px);
+  --room-top: clamp(25px, 5.25vh, 64px);
+  --clinic-title: clamp(2.5rem, 5.9vw, 6.5rem);
+  --clinic-label: clamp(1.23rem, 2vw, 2.3rem);
+  --clinic-copy: clamp(1rem, 1.46vw, 1.3rem);
+  padding: var(--room-top) var(--room-edge);
+}
+
+.slide:is(.at-05, .at-06, .at-07, .at-09, .at-10, .at-11, .at-12, .at-13, .at-14,
+          .at-16, .at-17, .at-18, .at-19, .at-20, .at-23, .at-24, .at-25) .leaf-heading h1 {
+  font-size: var(--clinic-title);
+  letter-spacing: -.045em;
+  text-wrap: initial;
+}
+.slide:is(.at-05, .at-06, .at-07, .at-09, .at-10, .at-11, .at-12, .at-13, .at-14,
+          .at-16, .at-17, .at-18, .at-19, .at-20, .at-23, .at-24, .at-25) .label {
+  font-size: var(--clinic-label);
+}
+.slide:is(.at-05, .at-06, .at-07, .at-09, .at-10, .at-11, .at-12, .at-13, .at-14,
+          .at-16, .at-17, .at-18, .at-19, .at-20, .at-23, .at-24, .at-25) .caption-group p {
+  font-size: var(--clinic-copy);
+  text-wrap: pretty;
+}
+
+.slide:is(.at-05,.at-06,.at-07,.at-09,.at-10,.at-11,.at-12,.at-13,
+          .at-18,.at-19,.at-20,.at-23,.at-25) {
+  background: var(--clinic-night);
+  color: var(--clinic-parchment);
+}
+.slide:is(.at-05,.at-10,.at-11,.at-12,.at-13,.at-19,.at-23,.at-25) .kicker {
+  color: var(--clinic-green);
+  font-size: clamp(.88rem,1.28vw,1.12rem);
+}
+
+.slide:is(.at-05,.at-12) {
+  align-items: end;
+  grid-template-columns: minmax(240px,1fr) minmax(0,1.15fr);
+  background: #0b1713;
+}
+.at-05 .care-print, .at-12 .care-print {
+  position: absolute;
+  inset: 0 0 0 21%;
+  width: auto;
+  height: auto;
+  background: #192720;
+  z-index: -2;
+}
+.at-05 .care-print img { object-position: 63% 52%; }
+.observation-window > .photograph, .observation-window > .scene-window {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.observation-window > .scene-window {
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .52s ease-out;
+}
+.observation-window > .scene-window.is-ready { opacity: 1; }
+.at-12 .care-print img { object-position: 67% 52%; }
+.at-05::after, .at-12::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #0b1713 8%, #0b1713f2 24%, #0b1713b8 38%, #0b171330 57%, transparent 72%),
+    linear-gradient(0deg, #0b1713b5, transparent 38%);
+}
+.at-05 .margin-copy, .at-12 .margin-copy { padding-bottom: clamp(18px,4.3vh,60px); }
+.at-05 .margin-copy h1 { max-width: 10ch; }
+.at-12 .margin-copy h1 { max-width: 14ch; }
+.at-05 .side-notes, .at-12 .side-notes {
+  max-width: 34ch;
+  text-shadow: 0 2px 15px #0b1713;
+}
+.at-05 .side-notes .label, .at-12 .side-notes .label { color: var(--clinic-green); }
+.at-12 .side-notes .caption-group:last-child .label { color: var(--clinic-amber); }
+
+.slide.at-06 { align-items: stretch; background: #1b2720; }
+.at-06 .leaf-heading h1 { max-width: 24ch; }
+.at-06 .system-plate {
+  --flow-gap: clamp(13px,4vw,68px);
+  grid-template-columns: minmax(132px,.78fr) minmax(0,2.38fr) minmax(100px,.61fr);
+  gap: var(--flow-gap);
+}
+.at-06 .system-in, .at-06 .system-out {
+  position: relative;
+  color: var(--clinic-parchment);
+  background: #23322a;
+  box-shadow: inset 0 0 0 1px #a3b39d58;
+}
+.at-06 .system-in .label, .at-06 .system-out .label, .at-06 .system-routes > .label {
+  color: var(--clinic-green);
+  font-size: clamp(1.28rem,2.1vw,2.2rem);
+}
+.at-06 .system-in p, .at-06 .system-out p { font-size: var(--clinic-copy); }
+.at-06 .system-routes { min-width: 0; }
+.at-06 .system-branches {
+  grid-template-rows: repeat(3, minmax(72px, 1fr));
+  gap: clamp(6px,.95vh,13px);
+}
+.at-06 .system-room {
+  display: grid;
+  grid-template-columns: minmax(72px,28%) 1fr;
+  min-width: 0;
+  color: #1f2a20;
+  background: #bfcfb8;
+}
+.at-06 .system-room:nth-child(2) { background: #e3caab; }
+.at-06 .system-room:nth-child(3) { background: #bcd1c8; }
+.at-06 .system-room .photograph {
+  height: 100%;
+  min-height: 72px;
+  overflow: hidden;
+  background: #26362d;
+}
+.at-06 .system-room img { position: absolute; inset: 0; }
+.at-06 .system-room .caption-group {
+  align-self: center;
+  background: transparent;
+  padding: .42em clamp(.55rem,1.2vw,1.2rem);
+}
+.at-06 .system-room .label { font-size: clamp(1.03rem,1.8vw,1.86rem); }
+.at-06 .system-room p { font-size: clamp(.92rem,1.26vw,1.16rem); }
+.at-06 .system-branches::before, .at-06 .system-branches::after {
+  background:
+    linear-gradient(#97baa2,#97baa2) center / 100% 2px no-repeat,
+    linear-gradient(#97baa2,#97baa2) center / 2px 67% no-repeat,
+    linear-gradient(#97baa2,#97baa2) right 16.6% / 50% 2px no-repeat,
+    linear-gradient(#97baa2,#97baa2) right 83.4% / 50% 2px no-repeat;
+}
+.at-06 .system-caption { color: #b5c1ae; }
+
+.slide.at-07, .slide.at-09 {
+  --receipt-stock: #e7e6d4;
+  background: #2c2921;
+}
+.at-07 .leaf-heading h1, .at-09 .leaf-heading h1 { max-width: 23ch; }
+.at-07 .booking-spread, .at-09 .resale-spread {
+  align-items: stretch;
+  gap: clamp(18px, 3.8vw, 62px);
+  grid-template-columns: minmax(0,.95fr) minmax(0,1.52fr);
+}
+.at-07 .room-print, .at-09 .resale-photo { align-self: center; min-width: 0; }
+.at-07 .room-print .photograph, .at-09 .resale-photo .photograph {
+  height: min(48vh,525px);
+  background: #1d2320;
+}
+.at-07 .room-print img { object-position: 48% 54%; }
+.at-09 .resale-photo .photograph img { object-fit: contain; background: inherit; }
+.at-07 .paper-slips, .at-09 .resale-papers {
+  align-self: center;
+  gap: clamp(7px,1.3vw,20px);
+}
+.at-07 .receipt, .at-09 .receipt {
+  border: 0;
+  background: var(--receipt-stock);
+  padding: clamp(12px, 2.1vw, 30px);
+  box-shadow: 0 4px 16px #14130e40;
+  line-height: 1.34;
+}
+.at-07 .receipt.waitlist, .at-09 .receipt.waitlist { background: #d9b998; color: #2c241b; }
+.at-07 .receipt .kicker, .at-09 .receipt .kicker { color: inherit; }
+.at-07 .receipt-clock {
+  font: 500 clamp(1.1rem, 2.36vw, 2.25rem)/1.1 var(--serif);
+  letter-spacing: -.035em;
+}
+.at-07 .booking-lead, .at-09 .resale-end { color: #eee2c9; }
+
+.at-10 {
+  grid-template-columns: minmax(205px,.69fr) minmax(0,1.9fr);
+  gap: clamp(18px,3.5vw,60px);
+}
+.at-10 .margin-copy h1 { max-width: 10ch; }
+.at-10 .side-notes .label { color: var(--clinic-green); }
+.at-10 .checkin-prints {
+  display: grid;
+  grid-template-columns: minmax(0,1.7fr) minmax(0,.83fr);
+  align-items: stretch;
+  gap: clamp(4px,.45vw,9px);
+  min-height: min(66vh,685px);
+  background: #111612;
+  box-shadow: 0 12px 40px #0004;
+}
+.at-10 .checkin-prints > .photograph:first-child,
+.at-10 .checkin-prints > .inset-print {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  outline: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+.at-10 .checkin-prints img { position: absolute; inset: 0; object-position: 43% 53%; }
+.at-10 .checkin-prints .inset-print img { object-position: 64% 51%; }
+
+.at-11 .partner-spread, .at-18 .timeline-spread {
+  gap: clamp(5px,1vw,16px);
+}
+.at-11 .partner-spread .photograph, .at-18 .timeline-spread .photograph {
+  height: min(52vh,560px);
+  background: #25322b;
+}
+.at-11 .partner-spread > div:first-child img { object-position: 50% 53%; }
+.at-11 .partner-spread > div:last-child img { object-position: 44% 51%; }
+.at-11 .caption-group, .at-18 .caption-group {
+  margin-top: .7rem;
+  padding-right: .47rem;
+}
+.at-11 .label, .at-18 .label { color: var(--clinic-green); }
+.at-18 .timeline-spread > div:nth-child(2) { transform: none; }
+.at-18 .timeline-spread > div:nth-child(2) .label { color: var(--clinic-amber); }
+.at-18 .timeline-spread .photograph { height: auto; aspect-ratio: 5 / 3; }
+.at-18 .timeline-spread img { object-fit: contain; background: #152620; }
+.at-18:not(.night-rendered) .first-night img { filter: brightness(.7) saturate(.78); }
+
+.slide.at-13 { background: #302a20; }
+.at-13 .kitchen-spread {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(132px,.52fr);
+  gap: clamp(8px,1.8vw,25px);
+  align-items: start;
+}
+.at-13 .kitchen-spread .photograph {
+  height: min(51vh,530px);
+  background: #201d17;
+}
+.at-13 .kitchen-spread aside {
+  padding: clamp(8px, 2.8vh, 35px) 0 0 clamp(7px,1.3vw,18px);
+}
+.at-13 .kitchen-spread .label { color: #efd4ae; }
+
+.at-14 {
+  grid-template-columns: minmax(195px,.76fr) minmax(0,1.65fr);
+  gap: clamp(19px, 4.1vw, 70px);
+  background: #d1d8cb;
+  color: #1c2e25;
+}
+.at-14 .section-plates {
+  grid-template-rows: min(34vh,415px) min(33vh,380px);
+  min-height: 0;
+  gap: 3px;
+  background: #263830;
+  box-shadow: 0 11px 35px #20372f26;
+}
+.at-14 .section-plates .photograph {
+  height: auto;
+  min-height: 0;
+  background: #263830;
+}
+.at-14 .section-plates .photograph:first-child img { object-position: center 55%; }
+.at-14 .section-plates .section-print { background: #e7ebde; }
+.at-14 .section-plates .section-print img { object-fit: contain; }
+
+.at-16 {
+  place-items: center;
+  background:
+    linear-gradient(111deg, transparent 38%, #090c093d 38.1%, transparent 75%),
+    #343c30;
+}
+.at-16 .prescription-sheet {
+  position: relative;
+  color: #263329;
+  padding: clamp(23px,5.4vw,73px);
+  width: min(100%, 1180px);
+  background: linear-gradient(95deg, #edebdd, #e6e9d7 73%, #dfe4ce);
+  box-shadow: 5px 6px 0 #b7bca5, 19px 25px 56px #09150db0;
+}
+.at-16 .prescription-table {
+  grid-template-columns: 1fr 1fr 1.43fr;
+  gap: clamp(21px,3.3vw,52px);
+  align-items: start;
+  border-top: 1px solid #82927e;
+  padding-top: clamp(13px,3vh,39px);
+  font-size: var(--clinic-copy);
+}
+.at-16 .prescription-wake {
+  padding: 0 0 0 clamp(15px,2.8vw,44px);
+  border-left: 1px solid #82927e;
+  margin: 0;
+  color: #294534;
+  background: transparent;
+}
+.at-16 .prescription-wake .label { font-size: clamp(1.5rem,3.45vw,3.76rem); }
+
+.at-17, .at-24 {
+  background: #d9dfd2;
+  color: #253229;
+}
+.at-17 .garment-spread {
+  grid-template-columns: minmax(120px,.68fr) repeat(2,minmax(0,1fr));
+  gap: clamp(11px,2.7vw,42px);
+  align-items: end;
+}
+.at-17 .garment-spread > aside { align-self: start; padding-top: 0; }
+.at-17 .blank-frame {
+  height: min(49vh,500px);
+  box-shadow: 3px 4px 0 #40564215;
+}
+.at-17 .garment-spread > div .caption-group { max-width: 35ch; }
+
+.slide.at-19 { background: #172522; }
+.at-19 .thermal-room {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: #172522;
+}
+.at-19 .thermal-room img { object-position: 62% 48%; }
+.at-19::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #101b17f7, #101b17d7 62%, #101b1794),
+    linear-gradient(0deg, #101b17, transparent 75%);
+  pointer-events: none;
+}
+.at-19 .thermal-layout {
+  grid-template-columns: minmax(0,1.75fr) minmax(165px,.78fr);
+  gap: clamp(12px,2.45vw,42px);
+}
+.at-19 .thermal-plate {
+  color: #dfe4d5;
+  background: #22332aea;
+  box-shadow: inset 0 0 0 1px #9eb29b58;
+  padding: clamp(13px,3.2vw,42px);
+}
+.at-19 .thermal-head p:last-child { font-size: var(--clinic-copy); }
+.at-19 .thermal-chart { margin-block: clamp(15px,4.5vh,48px); }
+.at-19 .thermal-row { grid-template-columns: clamp(84px,9vw,135px) minmax(0,1fr) 3.1rem; }
+.at-19 .bar-track { background: #141f1a; }
+.at-19 .bar-track::after { background: #f2dca8; }
+.at-19 .bar.fits { background: #87ac94; }
+.at-19 .bar.over { background: #be845e; }
+.at-19 .thermal-foot strong { color: #f2dca8; }
+.at-19 .thermal-foot p { color: #bbc7b4; }
+.at-19 .routing-note { background: none; padding: .6rem 0; }
+.at-19 .routing-note > p:first-child { color: #bbdbbe; }
+.at-19 .routing-note > p:nth-child(2) { color: var(--clinic-amber); }
+
+.at-20 .handover-spread {
+  grid-template-columns: minmax(0,1fr) minmax(120px,17%);
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(8px,1.2vw,17px) clamp(12px,2.2vw,37px);
+  align-items: end;
+}
+.at-20 .handover-close { grid-area: 1 / 1 / 3 / 2; min-width: 0; }
+.at-20 .before-record { grid-area: 1 / 2 / 2 / 3; }
+.at-20 .after-record { grid-area: 2 / 2 / 3 / 3; }
+.at-20 .thermal-exposure {
+  height: min(57vh,680px);
+  background: #111b16;
+}
+.at-20 .thermal-exposure img { object-fit: contain; }
+.at-20 .before-record .photograph, .at-20 .after-record .photograph {
+  height: min(21vh,210px);
+  background: #15211a;
+}
+.at-20 .thermal-change { padding: .18rem 0; font-size: var(--clinic-copy); }
+
+.slide.at-23 { background: #302d25; }
+.at-23 .references-spread {
+  grid-template-columns: minmax(0,1.65fr) minmax(155px,.7fr);
+  gap: clamp(12px, 3.35vw, 55px);
+  align-items: end;
+}
+.at-23 .reference-prints { align-items: stretch; gap: 4px; }
+.at-23 .reference-prints .photograph { height: min(52vh,525px); background: #262820; }
+.at-23 .reference-prints img { object-fit: contain; }
+.at-23 .credited-links { color: #e9e0c7; line-height: 1.54; font-size: clamp(.93rem,1.16vw,1.17rem); }
+.at-23 .credited-links a { color: #d4dcbd; }
+
+.at-24 .shot-captions { gap: clamp(6px,1.56vw,25px); align-items: start; }
+.at-24 .blank-frame.planned-shot {
+  max-height: min(47vh,476px);
+  box-shadow: 2px 3px 0 #40564217;
+}
+.at-24 .shot-captions .label { font-size: clamp(1.03rem,1.6vw,1.75rem); }
+
+.slide.at-25 { background: #26352d; }
+.at-25 .final-spread { grid-template-columns: minmax(0,.85fr) minmax(0,1.2fr); }
+.at-25 .next-plans { padding: 0 .65rem 0 0; }
+.at-25 .next-plans .label { color: var(--clinic-green); }
+.at-25 .next-plans .testing-note { color: #d2d9c4; }
+.at-25 .next-plans p { font-size: var(--clinic-copy); }
+.at-25 .final-prints { gap: 5px; }
+.at-25 .final-prints > div:nth-child(2) { transform: none; }
+.at-25 .final-prints .photograph { height: min(48vh,515px); background: #192722; }
+.at-25 .final-prints > div:nth-child(2) img { background: inherit; }
+.at-25 .credit-caption { color: #c2ccbd; }
+
+@media (max-height: 670px) and (min-width: 761px) {
+  .slide:is(.at-05, .at-06, .at-07, .at-09, .at-10, .at-11, .at-12, .at-13, .at-14,
+            .at-16, .at-17, .at-18, .at-19, .at-20, .at-23, .at-24, .at-25) {
+    --room-top: clamp(20px,3.4vh,33px);
+    --clinic-title: clamp(2.2rem,5.2vw,4.5rem);
+  }
+}
+@media (max-width: 760px) {
+  .slide:is(.at-05, .at-06, .at-07, .at-09, .at-10, .at-11, .at-12, .at-13, .at-14,
+            .at-16, .at-17, .at-18, .at-19, .at-20, .at-23, .at-24, .at-25) {
+    --clinic-title: clamp(2.2rem,8.8vw,4rem);
+    --room-top: 20px;
+  }
+  .slide:is(.at-05, .at-10, .at-12, .at-14) { grid-template-columns: 1fr; }
+  .slide:is(.at-05, .at-12) { align-items: end; grid-template-rows: minmax(20vh,auto) auto; }
+  .at-05 .margin-copy, .at-12 .margin-copy { grid-row: 2; padding-bottom: 0; }
+  .at-05 .care-print, .at-12 .care-print { inset: 0 0 auto; height: max(43vh,270px); }
+  .at-05::after, .at-12::after {
+    background: linear-gradient(0deg,#0b1713 31%,#0b171340 74%,transparent);
+  }
+  .at-06 .system-plate, .at-07 .booking-spread, .at-09 .resale-spread,
+  .at-16 .prescription-table, .at-19 .thermal-layout, .at-23 .references-spread,
+  .at-25 .final-spread { grid-template-columns: 1fr; }
+  .at-06 .system-branches::before, .at-06 .system-branches::after { display: none; }
+  .at-07 .room-print .photograph, .at-09 .resale-photo .photograph { height: min(34vh,290px); }
+  .at-10 .checkin-prints { min-height: max(37vh,225px); }
+  .at-11 .partner-spread, .at-18 .timeline-spread { grid-template-columns: 1fr; gap: 16px; }
+  .at-11 .partner-spread > div, .at-18 .timeline-spread > div {
+    display: grid;
+    grid-template-columns: minmax(125px,.95fr) minmax(0,1fr);
+    align-items: center;
+    gap: 12px;
+  }
+  .at-11 .partner-spread .photograph, .at-18 .timeline-spread .photograph { height: min(25vh,170px); }
+  .at-18 .timeline-spread .photograph { height: auto; }
+  .at-11 .caption-group, .at-18 .caption-group { margin-top: 0; }
+  .at-13 .kitchen-spread { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .at-13 .kitchen-spread aside { grid-column: 1 / -1; padding: 0; display: block; }
+  .at-13 .kitchen-spread .photograph, .at-25 .final-prints .photograph { height: min(31vh,255px); }
+  .at-14 .section-plates { grid-template-rows: min(29vh,255px) min(26vh,240px); }
+  .at-16 .prescription-wake { border-left: 0; border-top: 1px solid #82927e; padding: .8rem 0 0; }
+  .at-17 .garment-spread { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .at-17 .garment-spread > aside { grid-column: 1 / -1; }
+  .at-17 .blank-frame { height: auto; width: 100%; }
+  .at-20 .handover-spread { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto auto; }
+  .at-20 .handover-close { grid-area: 1 / 1 / 2 / 3; }
+  .at-20 .before-record { grid-area: 2 / 1 / 3 / 2; }
+  .at-20 .after-record { grid-area: 2 / 2 / 3 / 3; }
+  .at-20 .thermal-exposure { height: min(38vh,335px); }
+  .at-23 .reference-prints .photograph { height: min(30vh,280px); }
+  .at-24 .shot-captions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-20 .thermal-exposure[data-replay] { height: auto; aspect-ratio: 10 / 3; }
+}

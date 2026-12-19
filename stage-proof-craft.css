@@ -1,0 +1,110 @@
+/* An artist's reference board, with full film stills above contact prints. */
+#stage .slide.at-23 {
+  background:
+    linear-gradient(99deg,#16251ff6,#193027d9 51%,#192d26eb),
+    url("./assets/lin-desktop-oak.jpg") center 50% / cover;
+  color: #f2edda;
+}
+#stage .at-23 .reference-study {
+  width: min(100%,105rem);
+  grid-template-columns: minmax(10.5rem,.65fr) minmax(0,2.72fr);
+  align-items: center;
+  gap: clamp(1rem,3vw,3.8rem);
+  margin-inline: auto;
+}
+#stage .at-23 .reference-description .kicker { color: #c7cab3; }
+#stage .at-23 .reference-description h1 { font-size: clamp(2rem,3.43vw,4.45rem); }
+#stage .at-23 .reference-description .credited-links {
+  color: #e4dfc7;
+  margin-top: clamp(14px,2.9vh,30px);
+  overflow-wrap: anywhere;
+  font-size: clamp(.74rem,1.03vw,1.04rem);
+  line-height: 1.46;
+}
+#stage .at-23 .reference-description a { color: #c3e3cd; }
+#stage .at-23 .reference-artist {
+  display: inline-block;
+  margin-bottom: .22em;
+  color: #f3e7d0;
+  font: 400 clamp(1.42rem,2.65vw,2.85rem)/.98 var(--serif);
+  letter-spacing: -.023em;
+}
+#stage .at-23 .reference-edit {
+  min-width: 0;
+  width: 100%;
+  display: grid;
+  gap: clamp(10px,2vh,30px);
+  grid-template-rows: minmax(0,2.12fr) minmax(0,1fr);
+  height: clamp(360px,81vh,760px);
+}
+#stage .at-23 .reference-lead-prints {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.18fr .63fr 1.18fr;
+  align-items: stretch;
+  gap: clamp(6px,.95vw,16px);
+}
+#stage .at-23 .reference-lead-print { min-width: 0; min-height: 0; }
+#stage .at-23 .reference-source-link {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto;
+  text-decoration: none;
+  color: #eee7d3;
+  background: #12241f;
+}
+#stage .at-23 .reference-source-link img { min-height: 0; object-fit: contain; background: #17211e; }
+#stage .at-23 .reference-plate-credit {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: .22em;
+  padding: clamp(.36rem,1.1vh,.82rem) clamp(.35rem,.7vw,.72rem);
+}
+#stage .at-23 .reference-plate-credit strong {
+  font: 400 clamp(.85rem,1.43vw,1.48rem)/1.05 var(--serif);
+}
+#stage .at-23 .reference-plate-credit span { color: #c0c8b9; font-size: clamp(.65rem,.85vw,.91rem); }
+#stage .at-23 .reference-contact-sheet {
+  min-height: 0;
+  block-size: 100%;
+  height: auto;
+  place-items: stretch;
+  grid-template: minmax(0,1fr) / repeat(6,minmax(0,1fr));
+  gap: clamp(6px,.85vw,12px);
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+#stage .at-23 .reference-contact-sheet .photograph:nth-child(n) {
+  grid-area: auto;
+  aspect-ratio: auto;
+  padding: clamp(.22rem,.44vw,.46rem);
+  min-height: 0;
+  min-width: 0;
+  background: #ded5bd;
+  box-shadow: 0 3px 10px #06110b7a;
+}
+#stage .at-23 .reference-contact-sheet img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+  background: #c1b79b;
+}
+#stage .at-23 .reference-contact-sheet .reference-credited-contact { padding: 0; }
+#stage .at-23 .reference-credited-contact .reference-plate-credit { padding: .30rem .34rem .37rem; }
+#stage .at-23 .reference-credited-contact .reference-plate-credit strong {
+  font-size: clamp(.68rem,1vw,1.07rem);
+  text-wrap: balance;
+}
+#stage .at-23 .reference-credited-contact .reference-plate-credit span { font-size: clamp(.57rem,.73vw,.78rem); }
+@media (max-width: 760px) {
+  #stage .at-23 .reference-study { grid-template-columns: minmax(0,1fr); align-content: start; }
+  #stage .at-23 .reference-edit { height: auto; grid-template-rows: auto auto; }
+  #stage .at-23 .reference-lead-prints { grid-template-columns: 1fr .68fr 1fr; }
+  #stage .at-23 .reference-source-link img { height: clamp(82px,24vw,180px); }
+  #stage .at-23 .reference-contact-sheet { grid-template: repeat(2,minmax(0,1fr)) / repeat(3,minmax(0,1fr)); }
+  #stage .at-23 .reference-contact-sheet .photograph:nth-child(n) { aspect-ratio: 1.55; }
+  #stage .at-23 .reference-credited-contact .reference-source-link img { height: 100%; }
+}

@@ -1,0 +1,240 @@
+/* The copy sits in the material of these pages without drawn editorial rules. */
+#stage :is(.at-10,.at-12,.at-14) .side-notes .caption-group + .caption-group {
+  border-block-start: none;
+  padding-block-start: 0;
+  margin-block-start: clamp(.75rem,1.7vh,1.2rem);
+}
+
+#stage .at-13 .kitchen-spread aside {
+  border-inline-start: none;
+  padding-inline-start: clamp(.35rem,1.45vw,1.35rem);
+}
+
+#stage .at-19 .routing-note,
+#stage .at-19 .routing-note .nurse-note {
+  border: none;
+}
+
+#stage .at-19 .routing-note .nurse-note {
+  padding-block-start: 0;
+  margin-block-start: 1rem;
+}
+
+#stage .at-25 .worktable-sequence .caption-group {
+  border: none;
+  padding-block: clamp(.42rem,1.15vh,.8rem);
+}
+
+/* Three exposures in a wall-mounted case, the afternoon handover at its center. */
+#stage .slide.at-18 {
+  background:
+    radial-gradient(ellipse at 49% 42%,#42584c4d,transparent 69%),
+    linear-gradient(122deg,#182724,#13201e 62%,#222823);
+}
+
+#stage .at-18 .timeline-spread > div {
+  --lamp: #8bbac095;
+  border: none;
+}
+
+#stage .at-18 .timeline-spread > div:nth-child(2) { --lamp: #f5b57cbd; }
+#stage .at-18 .timeline-spread > div:nth-child(3) { --lamp: #cfd59b94; }
+
+#stage .at-18 .timeline-spread .caption-group::before,
+#stage .at-18 .timeline-spread .caption-group::after { content: none; }
+
+@media (min-width: 761px) {
+  #stage .at-18 .timeline-spread {
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0,.96fr) minmax(0,1.48fr) minmax(0,.88fr);
+    align-items: center;
+    gap: clamp(.48rem,1.3vw,1.25rem);
+    min-width: 0;
+    padding: clamp(.7rem,1.8vw,1.4rem);
+    border-radius: .4rem;
+    background:
+      repeating-linear-gradient(91deg,#050d080d 0 1px,#bed9b80a 1px 2px,transparent 2px 5px),
+      linear-gradient(150deg,#475e52,#233932 36%,#152b26 76%,#5e6859);
+    box-shadow: inset 0 1px 2px #d1dec999,inset 0 -4px 7px #0e1b16,
+      0 6px 0 #101b18,0 26px 70px #040a07a3;
+  }
+
+  #stage .at-18 .timeline-spread > div {
+    position: relative;
+    isolation: isolate;
+    grid-template-rows: auto 1fr;
+    border-radius: .22rem;
+    background: #111d18;
+    box-shadow: inset 0 3px 6px #050906b5,0 1px 1px #bcd1ae6b;
+  }
+
+  #stage .at-18 .timeline-spread > div::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: clamp(.4rem,1vh,.8rem) 10% auto;
+    height: 9%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0,var(--lamp),transparent 68%);
+    mix-blend-mode: screen;
+    filter: blur(3px);
+    animation: exposure-resolve 1.25s .15s both;
+  }
+
+  #stage .at-18 .timeline-spread > div:nth-child(2)::before { animation-delay: .4s; }
+  #stage .at-18 .timeline-spread > div:nth-child(3)::before { animation-delay: .75s; }
+
+  #stage .at-18 .timeline-spread .photograph {
+    position: relative;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1.53;
+    padding: .48rem;
+    border-radius: .2rem .2rem 0 0;
+    background:
+      radial-gradient(ellipse at 40% 4%,var(--lamp),transparent 70%),#111d18;
+  }
+
+  #stage .at-18 .timeline-spread > div:nth-child(2) .photograph { aspect-ratio: 1.68; }
+
+  #stage .at-18 .timeline-spread .photograph img {
+    background: #111d18;
+    box-shadow: 0 0 17px #0b1511;
+  }
+
+  #stage .at-18 .timeline-spread .caption-group {
+    padding: .65rem clamp(.7rem,1.3vw,1.15rem) .84rem;
+    border-radius: 0 0 .2rem .2rem;
+    background: #17261ee6;
+    color: #edf2e6;
+  }
+
+  #stage .at-18 .timeline-spread .label { font-size: clamp(1.25rem,2.15vw,2.3rem); }
+  #stage .at-18 .timeline-spread .caption-group p { font-size: clamp(.96rem,1.42vw,1.32rem); }
+}
+
+@media (max-width: 760px) {
+  #stage .at-18 .timeline-spread > div {
+    padding: .45rem .55rem;
+    border-radius: .22rem;
+    background: linear-gradient(108deg,#3b51489e,transparent 46%),#1b2d26;
+    box-shadow: inset 0 0 10px #101a16;
+  }
+}
+
+@keyframes exposure-resolve {
+  0% { opacity: .12; }
+  38% { opacity: .83; }
+  62% { opacity: .38; }
+  100% { opacity: .58; }
+}
+
+/* The five unlensed photo positions live as paper proofs on Lin's oak desk.
+   Before and After share a recessed mount so their planned framing reads as a pair. */
+#stage .slide.at-24 {
+  background:
+    radial-gradient(ellipse at 52% 51%,#273d32a8 0%,#15271ded 72%,#102018f5 100%),
+    url("./assets/lin-desktop-oak.jpg") center 48% / cover;
+  color: #f5f0dd;
+}
+
+#stage .at-24 .shot-captions {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  border: none;
+  padding: clamp(.7rem,2vh,1.15rem) 0 clamp(.5rem,1.4vh,1rem);
+}
+
+#stage .at-24 .shot-captions .blank-frame.planned-shot {
+  --mat: #9b9277;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(65px,1fr) auto auto;
+  align-content: stretch;
+  min-width: 0;
+  aspect-ratio: auto;
+  min-height: clamp(180px,30vh,300px);
+  max-height: none;
+  gap: .28rem;
+  padding: .66rem clamp(.55rem,1.1vw,1rem) .77rem;
+  border: 0;
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(105deg,#473a2608 0 1px,#fdfbf008 1px 3px,transparent 3px 7px),
+    linear-gradient(145deg,#eee7d1,#e4ddc3 75%,#d7cdb1);
+  color: #253e32;
+  box-shadow: inset 0 0 1px #fffbe7,0 1px 0 var(--mat),0 5px 1px #0d1e184f,0 13px 22px #0a1311bb;
+}
+
+#stage .at-24 .planned-shot::before {
+  content: "";
+  display: block;
+  grid-column: 1;
+  min-height: 0;
+  background: #faf8ed;
+  box-shadow: inset 0 1px 3px #b0a28366,0 1px 0 #fffce7;
+}
+
+#stage .at-24 .planned-shot .label {
+  margin: .2rem 0 0;
+  font-size: clamp(1.18rem,1.85vw,1.85rem);
+}
+
+#stage .at-24 .planned-shot p {
+  margin: 0;
+  font-size: clamp(.87rem,1.19vw,1.13rem);
+  line-height: 1.27;
+}
+
+@media (min-width: 761px) {
+  #stage .at-24 .shot-captions {
+    grid-template-columns: minmax(0,.83fr) minmax(0,.92fr) minmax(0,1.12fr) minmax(0,1.12fr) minmax(0,.88fr);
+    grid-template-rows: auto;
+    gap: clamp(.55rem,1.48vw,1.45rem);
+  }
+
+  #stage .at-24 .shot-captions::before {
+    content: "";
+    z-index: -1;
+    grid-area: 1 / 3 / 2 / 5;
+    align-self: stretch;
+    margin: -16px -8px;
+    border-radius: 4px;
+    background:
+      repeating-linear-gradient(22deg,#bbcaaf10 0 1px,transparent 1px 3px),
+      linear-gradient(157deg,#52685a,#2b473d 50%,#243a30);
+    box-shadow: inset 0 1px 1px #afc0b16b,0 6px 0 #172e24,0 17px 35px #07140c8f;
+  }
+
+  #stage .at-24 .planned-shot { grid-row: 1; }
+  #stage .at-24 .planned-shot:nth-child(1) { grid-column: 1; rotate: -2.9deg; }
+  #stage .at-24 .planned-shot:nth-child(2) { grid-column: 2; rotate: 1.55deg; }
+  #stage .at-24 .planned-shot:nth-child(3) { grid-column: 3; }
+  #stage .at-24 .planned-shot:nth-child(4) { grid-column: 4; }
+  #stage .at-24 .planned-shot:nth-child(5) { grid-column: 5; rotate: 2.25deg; }
+
+  #stage .at-24 .shot-captions .planned-shot:is(:nth-child(3),:nth-child(4)) {
+    align-self: stretch;
+    min-height: clamp(208px,36vh,338px);
+    grid-template-rows: minmax(65px,1fr) auto minmax(2.54em,auto);
+  }
+
+  #stage .at-24 .planned-shot:is(:nth-child(3),:nth-child(4))::after {
+    content: "";
+    position: absolute;
+    top: -.47rem;
+    left: calc(50% - .72rem);
+    width: 1.44rem;
+    height: .74rem;
+    border-radius: .14rem;
+    background: linear-gradient(180deg,#def0df,#8a9d8f 23%,#3c544a 59%,#819087 84%,#c7d2c5);
+    box-shadow: 0 .2rem .28rem #1a332ba0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stage .at-18 .timeline-spread > div::before { animation: none; opacity: .58; }
+}

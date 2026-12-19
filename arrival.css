@@ -1,0 +1,312 @@
+/* The same modeled door is visible on the pavement and from reception. */
+#stage .folio-cover,
+#stage .folio-street {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 0;
+  color: #e9e9d8;
+  background: #15241d;
+}
+.entrance-view,
+.entrance-view .photograph,
+.entrance-view img,
+.folio-street .street-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.entrance-view,
+.folio-street .street-image { overflow: hidden; }
+.entrance-view img { object-position: 68% 57%; }
+.entrance-view::after,
+.folio-street .street-image::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+.entrance-view::after {
+  background:
+    linear-gradient(90deg,#142019a1, #14201910 47%,transparent 74%),
+    linear-gradient(0deg,#101a16bb,transparent 43%);
+}
+.entrance-view.visit-ready::after {
+  background: linear-gradient(0deg,#101a1663,transparent 33%);
+}
+.entrance-sign {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  justify-self: start;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: clamp(22px,5vh,60px);
+  width: clamp(232px,25.5vw,455px);
+  margin: clamp(22px,3vw,48px) 0 clamp(50px,7vh,78px) clamp(27px,5vw,104px);
+  padding: clamp(20px,3vw,48px);
+  color: #21342b;
+  background:
+    linear-gradient(133deg,#fff0ce75,transparent 38%,#304a400f 77%,#f1d4a533),
+    #d2d4b9;
+  box-shadow: inset 0 0 0 .5px #f7f1db, 6px 8px 0 #1e322bde, 15px 20px 58px #1017138a;
+}
+.entrance-sign .leaf-heading h1 {
+  max-width: 9ch;
+  color: inherit;
+  font-size: clamp(2.7rem,4.4vw,6rem);
+  line-height: .91;
+  letter-spacing: -.048em;
+  text-wrap: initial;
+}
+.entrance-sign .opening-subtitle {
+  margin-top: clamp(20px,3vh,38px);
+  color: inherit;
+  font-size: clamp(.92rem,1.18vw,1.24rem);
+  line-height: 1.45;
+}
+.entrance-sign .opening-credit {
+  margin: 0;
+  color: #4d6154;
+  font-size: .9rem;
+}
+.entrance-view.visit-ready.objects-include-title + .entrance-sign {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+}
+.visit-canvas {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+.visit-ready .visit-canvas { opacity: 1; }
+.folio-street .street-image { min-height: 0; }
+.folio-street .street-image img { object-position: 55% 50%; }
+.folio-street .street-image::after {
+  background: linear-gradient(0deg,#112620f8 4%,#10221fda 23%,#10221f36 49%,transparent 63%);
+}
+.folio-street .street-caption {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0,1.04fr) minmax(0,1.52fr);
+  align-items: end;
+  align-self: end;
+  gap: clamp(22px,4.2vw,70px);
+  padding: clamp(34px,5vh,70px) clamp(28px,5vw,105px) clamp(32px,5.1vh,72px);
+  background: none;
+  box-shadow: none;
+}
+.street-atlas-title .leaf-heading h1 {
+  max-width: 15ch;
+  font-size: clamp(2.2rem,4.35vw,5.3rem);
+  line-height: .94;
+}
+.street-atlas-title .leaf-heading .kicker,
+.street-atlas-title .street-small { color: #bed0bc; }
+.street-atlas-title .street-small { margin-top: .82rem; font-size: .95rem; }
+.street-atlas-notes {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(14px,3vw,61px);
+}
+.street-atlas-notes .caption-group p {
+  margin-top: .58rem;
+  color: #e0e5d9;
+  font-size: clamp(.98rem,1.30vw,1.25rem);
+}
+.street-atlas-notes .label { font-size: clamp(1.23rem,2.05vw,2.23rem); }
+.at-02.visit-travel .street-caption {
+  opacity: var(--record-reveal,0);
+}
+.at-02.visit-travel .street-image::after {
+  opacity: calc(.24 + var(--record-reveal,0) * .76);
+}
+#stage > .entering[data-arrival="room"] { animation: none; }
+
+#stage .folio-side.at-03 {
+  --inventory-height: min(74vh, 870px);
+  grid-template-columns: minmax(0, 1fr) calc(var(--inventory-height) * .65) minmax(0, .76fr);
+  align-items: center;
+  gap: clamp(21px, 4vw, 72px);
+  padding: clamp(30px, 6vh, 85px) clamp(29px, 5.9vw, 104px);
+  color: #ecebdc;
+  background:
+    radial-gradient(ellipse at 56% 53%, #5c4c30 0%, #2f2c22 40%, transparent 75%),
+    #1b211b;
+}
+
+.inventory-intro .leaf-heading h1 {
+  font-size: clamp(2.65rem, 5.05vw, 6.1rem);
+  line-height: .95;
+  text-wrap: initial;
+  overflow-wrap: anywhere;
+}
+
+.inventory-intro .caption-group {
+  max-width: 31ch;
+  margin-top: clamp(29px, 5vh, 56px);
+}
+
+.at-03 .inventory-exposure {
+  width: 100%;
+  height: var(--inventory-height);
+  background: #3d392a;
+  box-shadow: 0 18px 65px #0a100cac;
+}
+
+.at-03 .inventory-exposure img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.at-03 .exposure-captions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(22px, 4vh, 46px);
+  padding: 0;
+}
+
+.at-03 .exposure-captions .label {
+  color: #d1c5aa;
+  font-size: clamp(1.3rem, 2.22vw, 2.45rem);
+  transition: color .65s ease;
+}
+
+.at-03 .inventory-exposure:not(.after) + .exposure-captions .caption-group:first-child .label,
+.at-03 .inventory-exposure.after + .exposure-captions .caption-group:nth-child(2) .label {
+  color: #ffe2a8;
+}
+
+.at-03 .caption-group p {
+  color: #e0ded0;
+}
+
+#stage .folio-side.at-04 {
+  --season-height: min(86vh, 1050px);
+  grid-template-columns: minmax(0, calc(var(--season-height) * .76)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 8vw, 160px);
+  padding: clamp(24px, 5vh, 67px) clamp(29px, 6.6vw, 115px);
+  color: #ebeadd;
+  background: #192625;
+  transition: background-color 1.15s ease-in-out;
+}
+
+#stage .folio-side.at-04.after-exposure {
+  background: #2c2c21;
+}
+
+.season-window {
+  min-width: 0;
+  width: 100%;
+  padding: clamp(7px, 1vw, 15px);
+  background: #8c9b8a;
+  box-shadow: 0 16px 59px #081110a3, inset 0 0 0 2px #26332d;
+  transition: background-color 1.15s ease-in-out;
+}
+
+.at-04.after-exposure .season-window {
+  background: #ac9c7b;
+}
+
+.at-04 .weather-exposure {
+  height: min(var(--season-height), 100vh - 100px);
+  background: #253631;
+}
+
+.at-04 .weather-exposure img {
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.season-notes .leaf-heading h1 {
+  max-width: 11ch;
+  font-size: clamp(3rem, 5.9vw, 7.15rem);
+  line-height: .92;
+  text-wrap: initial;
+}
+
+.season-notes .weather-copy {
+  margin-top: clamp(28px, 6vh, 76px);
+}
+
+.season-notes .weather-copy .label {
+  margin-bottom: .7em;
+  color: #e0e1d2;
+  font-size: clamp(1.45rem, 2.65vw, 3rem);
+}
+
+.season-notes .weather-copy .label:first-child { color: #bddece; }
+.after-exposure .season-notes .weather-copy .label:first-child { color: #efca8e; }
+
+@media (max-width: 1050px) and (min-width: 701px) {
+  #stage .folio-side.at-03 {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, .7fr);
+    gap: clamp(17px, 3vw, 32px);
+  }
+  .at-03 .inventory-exposure { height: min(65vh, 490px); }
+  #stage .folio-side.at-04 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+    gap: clamp(24px, 6vw, 74px);
+  }
+  .at-04 .weather-exposure { height: min(75vh, 650px); }
+}
+
+@media (max-width: 700px) {
+  .entrance-view img { object-position: 68% 48%; }
+  .entrance-view::after {
+    background: linear-gradient(0deg,#0e1813df,transparent 81%);
+  }
+  .entrance-sign {
+    align-self: end;
+    margin: 20px 20px 42px;
+    width: min(71vw,310px);
+    padding: clamp(16px,5vw,30px);
+    gap: 1.04rem;
+  }
+  .entrance-sign .leaf-heading h1 { font-size: clamp(2.55rem,9.6vw,4.9rem); }
+  .entrance-sign .opening-subtitle { margin-top: .9rem; }
+  #stage .folio-street { grid-template-rows: minmax(110px,30vh) auto; }
+  .folio-street .street-image { height: max(44vh,255px); }
+  .folio-street .street-image img { object-position: 65% 47%; }
+  .folio-street .street-caption {
+    grid-row: 2;
+    grid-template-columns: minmax(0,1fr);
+    align-items: start;
+    align-self: stretch;
+    gap: 1.2rem;
+    padding: 24px clamp(23px,6vw,44px) 53px;
+    background: linear-gradient(0deg,#15241d 87%,#15241d00);
+  }
+  .street-atlas-notes { grid-template-columns: minmax(0,1fr); gap: .85rem; }
+  #stage .folio-side.at-03,
+  #stage .folio-side.at-04 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 32px clamp(23px, 6vw, 44px) 66px;
+  }
+  .inventory-intro .caption-group { margin-top: 1.18rem; }
+  .at-03 .inventory-exposure { height: min(59vh, 500px); max-width: 430px; justify-self: center; }
+  .at-03 .exposure-captions { gap: .95rem; }
+  .season-window { grid-row: 2; max-width: 450px; justify-self: center; }
+  .at-04 .weather-exposure { height: min(57vh, 560px); }
+  .season-notes .weather-copy { margin-top: 1.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .at-03 .inventory-exposure[data-replay] img,
+  .at-04 .weather-exposure[data-replay] img { object-fit: contain; }
+}

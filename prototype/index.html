@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172521">
+  <meta name="description" content="Follow Lin through a fictional near-future New York clinic. An interactive Three.js study of a three-day stay, shared care, and returning home.">
+  <title>Human Rewilding Clinic</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+  <a class="skip" href="#visit">Skip to the visit controls</a>
+  <header class="mast">
+    <a href="#block" class="identity" data-place="block" aria-label="Human Rewilding Clinic, neighborhood">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Human Rewilding Clinic</span>
+    </a>
+    <nav aria-label="Places">
+      <button data-place="block" data-camera-target="street" class="selected">Warren Court</button>
+      <button data-place="room" data-camera-target="notice">Room 001</button>
+      <button data-place="clinic" data-camera-target="intake">Clinic</button>
+      <button data-place="block" data-mode-target="kitchen" data-camera-target="kitchen">Kitchen</button>
+      <button data-place="living" data-mode-target="environment" data-camera-target="overview">Living Environments</button>
+    </nav>
+    <button class="index-toggle" id="open-index">Case index</button>
+  </header>
+  <main class="workbench">
+    <section class="stage" id="spatial-stage" aria-label="Interactive three-dimensional model">
+      <div id="viewport" class="viewport"></div>
+      <div class="stage-wash" aria-hidden="true"></div>
+      <div class="scene-head">
+        <p id="scene-kicker">Fictional near-future New York</p>
+        <h1 id="scene-title">Warren Court</h1>
+      </div>
+      <div id="hotspots" class="hotspots" aria-label="Places in the model"></div>
+      <p class="loading" id="loading" role="status">Opening the neighborhood</p>
+      <div class="stage-tools"><button type="button" id="save-still">Save still</button><button type="button" id="expand" aria-pressed="false">Expand scene</button></div>
+      <div class="stage-foot">
+        <div class="view-options" id="view-options" aria-label="Camera views"></div>
+        <span class="view-hint">Drag to orbit. Scroll to move closer.</span>
+      </div>
+    </section>
+    <aside id="visit" class="side" tabindex="-1">
+      <div class="side-scroll" id="side-content"></div>
+    </aside>
+  </main>
+  <footer class="lower"><span>Mere Cui</span><span>A fictional near-future New York neighborhood</span><a href="../index.html">Project documentation</a></footer>
+  <dialog id="index-dialog" class="case-dialog">
+    <div class="dialog-top"><span>Case index</span><button type="button" id="close-index" aria-label="Close case index">Close</button></div>
+    <h2>Three days at the clinic</h2>
+    <p>Lin has taken care of her father for years. She finally gets three days of leave, a relief carer and a clinic booking to line up.</p>
+    <div id="index-items"></div>
+    <p class="fine">Speculative clinic with simulated heat data and a separately labelled air-filter research reference. Every resident gets the same clinical backup after admission.</p>
+  </dialog>
+  <noscript><p class="noscript">This interactive study needs JavaScript. Lin’s visit follows a booking, a heat exchange handover, the room’s maintained air system, her first meal, and her return to Room 001.</p></noscript>
+  <script type="module" src="./app.js?v=silver-wardrobe"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+/* One continuous exposure of Lin's stay, with the Friday route change as the hinge. */
+.slide.at-18 {
+  --bedside-light: #b4dfbf;
+  --handover-light: #eab589;
+  background:
+    radial-gradient(ellipse at 71% -10%, #334c42 0, transparent 65%),
+    linear-gradient(117deg, #111d1c 0%, #192c27 56%, #181c19 100%);
+}
+
+.at-18 .timeline-spread > div { min-width: 0; }
+
+@media (min-width: 761px) {
+  .slide.at-18 {
+    gap: clamp(20px, 4vh, 38px);
+    padding-block: clamp(26px, 5vh, 62px);
+  }
+  .at-18 .timeline-spread {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.30fr) minmax(0, .94fr);
+    gap: 0;
+    padding: 8px 8px 0;
+    background: #0f1e1b;
+    box-shadow: 0 0 0 1px #96b8a585, 0 20px 60px #070f0d92, inset 0 1px #c7d8c76b;
+  }
+  .at-18 .timeline-spread > div {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border-right: 1px solid #46655b;
+  }
+  .at-18 .timeline-spread > div:last-child { border-right: 0; }
+  .at-18 .timeline-spread .photograph {
+    height: clamp(200px, 42vh, 550px);
+    min-height: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    outline: 0;
+  }
+  .at-18 .timeline-spread .photograph img {
+    object-fit: contain;
+    background: #172522;
+  }
+  .at-18 .timeline-spread > div:nth-child(2) .photograph img {
+    background: #1b2a26;
+  }
+  .at-18 .timeline-spread .caption-group {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    padding: clamp(18px, 3vh, 28px) clamp(13px, 1.6vw, 26px) clamp(14px, 2.5vh, 28px);
+    background: #162a24;
+    color: #eef2e6;
+  }
+  .at-18 .timeline-spread > div:nth-child(2) .caption-group {
+    background: #20342a;
+  }
+  .at-18 .timeline-spread > div:last-child .caption-group { background: #252b21; }
+  .at-18 .timeline-spread .caption-group::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    inset-inline: 0;
+    height: 3px;
+    background: var(--bedside-light);
+    box-shadow: 0 0 13px #a3e3b780;
+  }
+  .at-18 .timeline-spread > div:nth-child(2) .caption-group::after {
+    content: "";
+    position: absolute;
+    inset: 2px 0 auto 22%;
+    height: 9px;
+    background: var(--handover-light);
+    clip-path: polygon(0 32%, 70% 32%, 73% 100%, 100% 100%, 100% 60%, 75% 60%, 72% 0, 0 0);
+  }
+  .at-18 .timeline-spread > div:last-child .caption-group::before {
+    background: linear-gradient(to right, var(--bedside-light), #d9cd9c 62%, #d9cd9c00);
+    box-shadow: none;
+  }
+  .at-18 .timeline-spread .label { font-size: clamp(1.30rem, 2.23vw, 2.55rem); }
+}
+
+/* The open notebook is foreground. The room and carried papers remain visible around it. */
+.slide.folio-diary:is(.at-15,.at-21,.at-22) .diary-room img {
+  filter: brightness(.82) saturate(.72) blur(1.3px);
+}
+.folio-diary:is(.at-15,.at-21,.at-22) .diary-room::after {
+  background:
+    linear-gradient(120deg, #0c17186b, transparent 31%, #cba57a1c 59%, #10211f75),
+    linear-gradient(0deg, #080e0acd, transparent 68%);
+}
+.folio-diary:is(.at-15,.at-21,.at-22) .diary-desk-surface {
+  inset-block-start: 31%;
+  border-top: 1px solid #d0bfa66f;
+}
+.folio-diary:is(.at-15,.at-21,.at-22):not(.desk-projected) .diary-volume {
+  box-shadow: 4px 8px 10px #0c130b99, 14px 42px 66px #0d140c80;
+}
+.folio-diary:is(.at-15,.at-21,.at-22):not(.desk-projected) .diary-volume::before {
+  background:
+    repeating-linear-gradient(70deg,#a7ac9421 0 1px,transparent 1px 2px),
+    repeating-linear-gradient(150deg,#b4ab7920 0 1px,transparent 1px 3px),
+    linear-gradient(90deg,#263f33,#1b3027 34%,#446052);
+}
+.folio-diary:is(.at-15,.at-21,.at-22) .diary-facing-leaf::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 7% 1px 7% auto;
+  width: 4px;
+  background: repeating-linear-gradient(180deg,transparent 0 16px,#69664c77 16px 18px,transparent 18px 21px);
+  pointer-events: none;
+}
+
+@media (min-width: 761px) {
+  #stage .at-06 .system-branches::after {
+    transform: none;
+    background:
+      linear-gradient(90deg, #a2cbb1, #a2cbb100) left 17% / 78% 3px no-repeat,
+      linear-gradient(#e1b084, #e1b084) left center / 100% 4px no-repeat,
+      linear-gradient(90deg, #a2caca, #a2caca00) left 83% / 78% 3px no-repeat;
+  }
+  #stage .slide.at-12 { grid-template-columns: minmax(236px,.77fr) minmax(0,1.65fr); }
+  #stage .at-12 .leaf-heading h1 { font-size: clamp(2.15rem,4.18vw,5rem); }
+  #stage .slide.at-20 { gap: clamp(12px,2.35vh,26px); }
+  .at-20 .handover-spread { grid-template-columns: minmax(0,1fr) minmax(168px,24%); }
+  .at-20 .thermal-exposure { height: min(63vh,670px); }
+  .folio-diary.at-21 .diary-room img { scale: 1.04; }
+  .folio-diary.at-21 .diary-volume { transform: rotate(.75deg) translateY(1.5vh); }
+  .folio-diary.at-22 .diary-volume { transform: rotate(-1.25deg) translateY(2vh); }
+}
+
+.slide.at-25 .worktable-projects .ending-reference {
+  color: #b9cbbd;
+  font-size: clamp(.78rem,1.04vw,.94rem);
+  line-height: 1.3;
+  margin-top: clamp(.65rem,2vh,1rem);
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142722">
+  <meta name="description" content="Mere Cui’s speculative design project. Follow Lin through three days of supervised dormancy at Human Rewilding Clinic.">
+  <title>Human Rewilding Clinic by Mere Cui</title>
+  <link rel="preload" href="./assets/clinic-visit-frontage.webp" as="image">
+  <link rel="stylesheet" href="./presentation.css?v=4">
+  <link rel="stylesheet" href="./theatre.css?v=6">
+  <link rel="stylesheet" href="./arrival.css?v=10">
+  <link rel="stylesheet" href="./care-spaces.css?v=5">
+  <link rel="stylesheet" href="./diary.css?v=11">
+  <link rel="stylesheet" href="./originals.css?v=8">
+  <link rel="stylesheet" href="./clinical-objects.css?v=8">
+  <link rel="stylesheet" href="./case-finish.css?v=1">
+  <link rel="stylesheet" href="./stage-finish.css?v=1">
+  <link rel="stylesheet" href="./stage-opening.css?v=1">
+  <link rel="stylesheet" href="./stage-protocol.css?v=1">
+  <link rel="stylesheet" href="./stage-artifacts.css?v=1">
+  <link rel="stylesheet" href="./stage-research.css?v=1">
+  <link rel="stylesheet" href="./stage-narrative.css?v=3">
+  <link rel="stylesheet" href="./stage-specimen.css?v=1">
+  <link rel="stylesheet" href="./stage-living-order.css?v=9">
+  <link rel="stylesheet" href="./stage-instrument.css?v=2">
+  <link rel="stylesheet" href="./stage-entrance.css?v=5">
+  <link rel="stylesheet" href="./stage-workshop.css?v=2">
+  <link rel="stylesheet" href="./stage-human-record.css?v=1">
+  <link rel="stylesheet" href="./stage-ecology.css?v=2">
+  <link rel="stylesheet" href="./stage-proof-craft.css?v=5">
+  <link rel="stylesheet" href="./stage-threshold-and-time.css?v=4">
+  <link rel="stylesheet" href="./stage-system-section.css?v=5">
+  <link rel="stylesheet" href="./stage-case-sequences.css?v=6">
+  <link rel="stylesheet" href="./stage-air-observation.css?v=4">
+  <link rel="stylesheet" href="./stage-living-systems.css?v=7">
+  <link rel="stylesheet" href="./stage-journal.css?v=1">
+  <link rel="stylesheet" href="./stage-intake.css?v=4">
+  <script type="module" src="./intake-alcove.mjs?v=4"></script>
+  <script type="module" src="./living-order.mjs?v=13"></script>
+  <script type="module" src="./clinic-exchange.mjs?v=7"></script>
+  <script type="module" src="./clinic-kitchen.mjs?v=3"></script>
+  <script type="module" src="./ward-visit.mjs?v=1"></script>
+  <script type="module" src="./clinic-journal.mjs?v=1"></script>
+  <script type="module" src="./presentation.mjs?v=40"></script>
+</head>
+<body>
+  <div class="experience">
+    <div class="viewing-chamber">
+      <main id="stage" class="stage" aria-label="Presentation">
+        <noscript><p>This presentation needs JavaScript. <a href="./index.html">Open the project documentation</a>.</p></noscript>
+      </main>
+    </div>
+    <footer class="operator-desk">
+      <nav class="tools" aria-label="Presentation tools">
+        <a class="project-return" href="./index.html">Project</a>
+        <button id="index-button" type="button" aria-haspopup="dialog">Index</button>
+        <button id="fullscreen-button" type="button">Full screen</button>
+      </nav>
+      <div class="pager">
+        <span id="counter">01 <small>of</small> 25</span>
+        <progress class="visually-hidden" id="progress" value="1" max="25" aria-label="Presentation progress"></progress>
+      </div>
+      <nav class="turns" aria-label="Change slide">
+        <button id="prev" type="button" disabled>Back</button>
+        <button id="next" type="button">Next</button>
+      </nav>
+    </footer>
+  </div>
+  <p class="visually-hidden" id="announcement" role="status"></p>
+  <dialog id="index-dialog" aria-labelledby="index-title">
+    <div class="index-head">
+      <h2 id="index-title">Visit index</h2>
+      <button id="index-close" type="button">Close</button>
+    </div>
+    <nav id="index-list" aria-label="Visit pages"></nav>
+    <a class="archive-link" href="./index.html">Project documentation</a>
+  </dialog>
+</body>
+</html>

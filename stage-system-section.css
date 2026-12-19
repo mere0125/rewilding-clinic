@@ -1,0 +1,191 @@
+/* The service rail represents the care plan. The views above it show three
+   separate operations, with the kitchen track continuing to the first meal. */
+#stage .slide.at-06 {
+  --section-ivory: #f1edda;
+  --section-jade: #c8dec9;
+  --section-copper: #ebc5a1;
+  --section-air: #c4dce0;
+  --shell-columns: minmax(0,13.5%) minmax(0,73%) minmax(0,13.5%);
+  gap: clamp(20px, 4.8vh, 52px);
+  padding: clamp(20px,4.4vh,56px) clamp(19px,3.15vw,74px);
+  color: var(--section-ivory);
+  background:
+    radial-gradient(ellipse at 48% 22%,#2d3e34 0%,#1c2b24 43%,#0c1713 88%);
+}
+#stage .at-06 .leaf-heading h1 {
+  max-width: unset;
+  font-size: clamp(2.5rem, min(4.6vw, 8.2vh), 6.3rem);
+  letter-spacing: -.042em;
+}
+.at-06 .department-section {
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+  box-shadow: 0 30px 65px -25px #000b;
+}
+.at-06 .section-shell {
+  display: grid;
+  grid-template-columns: var(--shell-columns);
+  position: relative;
+  border: 1px solid #708071;
+  border-top: 4px solid #a1a492;
+  isolation: isolate;
+  background: #111b17;
+  box-shadow: inset 0 1px 0 #697969,0 3px 5px #060c09;
+}
+.at-06 .section-shell::before {
+  position: absolute;
+  content: "";
+  inset: auto 0 calc(100% + 4px);
+  height: clamp(9px,1.65vh,23px);
+  background:
+    linear-gradient(0deg,#6e796a,#283b32 43%,#13231e);
+  clip-path: polygon(1.4% 0,98.6% 0,100% 100%,0 100%);
+  pointer-events: none;
+}
+.at-06 .section-shell::after {
+  position: absolute;
+  content: "";
+  z-index: 1;
+  inset: 2px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#e1ead57d 21%,#e4ead7ad 52%,#c9d4bb7d 85%,transparent);
+  box-shadow: 0 2px 8px #e2e9c146;
+  pointer-events: none;
+}
+.at-06 .section-intake,
+.at-06 .section-wake {
+  align-content: center;
+  position: relative;
+  min-width: 0;
+  padding: clamp(8px,1.4vw,24px);
+  color: var(--section-ivory);
+  background: linear-gradient(110deg,#16231d,#2b3a30 50%,#1b2922 87%);
+}
+.at-06 .section-intake {
+  border-right: 1px solid #52675a;
+  box-shadow: inset -8px 0 12px #101a15;
+}
+.at-06 .section-wake {
+  grid-column: 3;
+  border-left: 1px solid #76634e;
+  background: linear-gradient(106deg,#28221c,#3c2e22 75%,#28231e);
+  box-shadow: inset 7px 0 13px #1f1a16;
+}
+.at-06 .section-intake h2,.at-06 .section-wake h2 {
+  color: #fff7df;
+  font-size: clamp(1.45rem,2.3vw,2.85rem);
+}
+.at-06 .section-plan {
+  margin-top: .7rem;
+  font: 600 clamp(.9rem, 1.5vw, 1.45rem)/1.2 var(--type);
+}
+.at-06 .section-plan + p {
+  margin-top: .42rem;
+  font-size: clamp(.7rem,1.1vw,1.15rem);
+  line-height: 1.5;
+  color: #e0e8db;
+}
+.at-06 .section-ward {
+  min-width: 0;
+  padding: 5px 0 0;
+}
+.at-06 .section-ward-sign {
+  margin: 0;
+  color: #f0eddb;
+  background: linear-gradient(0deg,#151e19,#1b2921);
+  text-align: center;
+  padding: 9px 0 8px;
+}
+.at-06 .section-ward-sign .label {
+  font-size: clamp(1.15rem,1.9vw,2.15rem);
+  letter-spacing: .01em;
+}
+.at-06 .section-bays {
+  background: #0b1612;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.at-06 .section-bay {
+  --section-pipe: var(--section-jade);
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--section-ivory);
+  border-right: 2px solid #0b1511;
+  background: #17251e;
+}
+.at-06 .section-bay:nth-child(2) {
+  --section-pipe: var(--section-copper);
+  background: #2b211a;
+}
+.at-06 .section-bay:nth-child(3) {
+  --section-pipe: var(--section-air);
+  background: #182829;
+  border-right: 0;
+}
+.at-06 .section-mechanism {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-width: 0;
+  margin: 0;
+  border-top: 1px solid #67786e;
+  background: #0d1713;
+  overflow: hidden;
+  isolation: isolate;
+}
+.at-06 .section-mechanism img {
+  object-fit: cover;
+  object-position: center;
+}
+.at-06 .section-mechanism::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  inset: 0;
+  box-shadow: inset 0 1px 1px #edf1df42, inset 0 -6px 15px -8px #07090a;
+}
+.at-06 .section-bay .caption-group {
+  flex: 1;
+  padding: .8rem clamp(.55rem,1.3vw,1.5rem) .9rem;
+}
+#stage .at-06 .section-bay .caption-group .label {
+  font-size: clamp(1.03rem,1.68vw,1.87rem);
+  line-height: 1.03;
+  color: var(--section-pipe);
+  text-wrap: balance;
+}
+#stage .at-06 .section-bay .caption-group p {
+  font-size: clamp(.78rem,1.17vw,1.26rem);
+  line-height: 1.24;
+  color: #fcf4e5;
+}
+.at-06 .section-plant {
+  height: clamp(48px,8.4vh,104px);
+  background: #1b2820 url("./assets/department-schedule-rack.webp") center / 100% 100% no-repeat;
+  border-inline: 1px solid #6b7c70;
+  box-shadow: 0 5px 0 -3px #101b15, 0 9px 0 -6px #778a78;
+}
+.at-06 .section-caption {
+  padding: 1rem .02rem 0;
+  color: #e6e8d7;
+  font-size: clamp(.85rem,1.27vw,1.4rem);
+}
+@media (max-height:645px) and (min-width:761px) {
+  #stage .slide.at-06 { gap: 21px; }
+  .at-06 .section-mechanism { max-height: 27vh; }
+  .at-06 .section-ward-sign { padding-block: 6px; }
+}
+@media (max-width:760px) {
+  #stage .slide.at-06 { --shell-columns: minmax(0,1fr); }
+  .at-06 .section-shell { grid-auto-flow: row; }
+  .at-06 .section-wake { grid-column: 1; }
+  .at-06 .section-ward { padding: 0; }
+  .at-06 .section-shell::before,
+  .at-06 .section-shell::after,
+  .at-06 .section-plant { display: none; }
+  .at-06 .section-bays { grid-template-columns: minmax(0,1fr); }
+  #stage .at-06 .section-bay .caption-group .label { font-size: clamp(1.12rem,4vw,1.42rem); }
+  .at-06 .section-intake,.at-06 .section-wake { padding: 12px 16px; }
+}

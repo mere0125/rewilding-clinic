@@ -1,0 +1,254 @@
+/* A thermal routing plate set into the printed project folio. */
+clinic-routing-study {
+  --crs-board: #132720;
+  --crs-ink: #283d33;
+  --crs-dim: #52655a;
+  --crs-shoulder: #85c3b1;
+  --crs-back: #dc9c66;
+  --crs-clinic: #77817c;
+  --crs-reserve: #94a47e;
+  --crs-paper: var(--paper-warm, #efeee3);
+  --crs-paper-ink: #253b32;
+  --crs-serif: Baskerville, 'Iowan Old Style', Georgia, serif;
+  display: block;
+  color-scheme: light;
+  container-type: inline-size;
+  color: var(--crs-ink);
+  background: var(--crs-paper);
+  font: 400 14px/1.48 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+clinic-routing-study * { box-sizing: border-box; }
+clinic-routing-study p,
+clinic-routing-study h3,
+clinic-routing-study fieldset,
+clinic-routing-study ol,
+clinic-routing-study dl,
+clinic-routing-study dd,
+clinic-routing-study figure { margin: 0; }
+clinic-routing-study h3 {
+  font-family: var(--crs-serif);
+  font-weight: 400;
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.12;
+  letter-spacing: -.021em;
+  text-wrap: pretty;
+}
+clinic-routing-study a { color: inherit; text-decoration: underline; text-underline-offset: .22em; }
+clinic-routing-study button,
+clinic-routing-study input { font: inherit; }
+clinic-routing-study :is(a, button, input):focus-visible { outline: 2px solid #86633f; outline-offset: 4px; }
+clinic-routing-study .crs-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+clinic-routing-study .crs-board {
+  padding: clamp(17px, 2.7vw, 34px) clamp(17px, 2.7vw, 34px) 19px;
+  background: var(--crs-paper);
+}
+clinic-routing-study .crs-bench {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: clamp(20px, 2.9vw, 42px);
+  align-items: start;
+}
+clinic-routing-study .crs-hardware { min-width: 0; }
+clinic-routing-study .crs-hardware img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 737 / 533;
+  height: auto;
+  object-fit: contain;
+  background: #16241d;
+}
+clinic-routing-study .crs-hardware figcaption {
+  margin-top: 10px;
+  color: var(--crs-dim);
+  font: 400 12px/1.4 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+clinic-routing-study .crs-junction { min-width: 0; }
+clinic-routing-study .crs-junction-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 23px;
+  margin-bottom: 14px;
+}
+clinic-routing-study .crs-junction-head output {
+  display: block;
+  color: var(--crs-dim);
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+clinic-routing-study .crs-weather { min-width: 0; padding: 0; border: 0; }
+clinic-routing-study .crs-weather legend { color: var(--crs-dim); font-size: 12px; padding: 0; margin-bottom: 5px; }
+clinic-routing-study .crs-weather-options { display: flex; gap: 14px; }
+clinic-routing-study .crs-weather-options label { position: relative; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; min-height: 30px; cursor: pointer; }
+clinic-routing-study .crs-weather-options input { margin: 0; accent-color: #416e5c; cursor: pointer; width: 15px; height: 15px; }
+clinic-routing-study .crs-weather-options input:checked + span { color: #213e30; font-weight: 600; }
+clinic-routing-study .crs-schematic {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(64px, 1fr) minmax(75px, 2.6fr) minmax(90px, 1.45fr);
+  align-items: stretch;
+  width: 100%;
+  min-height: 210px;
+  background: #182d24;
+  border: 1px solid #394d40;
+  padding: 0 10px;
+}
+clinic-routing-study .crs-origins { z-index: 1; min-width: 0; display: grid; grid-template-rows: repeat(2, 1fr); }
+clinic-routing-study .crs-source {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--crs-shoulder);
+}
+clinic-routing-study .crs-source small { margin-top: 3px; font-size: 12px; font-weight: 400; color: #c5d0c1; }
+clinic-routing-study .crs-source-back { color: var(--crs-back); }
+clinic-routing-study .crs-linework { align-self: stretch; display: block; width: 100%; height: 210px; overflow: visible; }
+clinic-routing-study .crs-pipe { --pipe: var(--crs-shoulder); --shine: #c5e1cc; }
+clinic-routing-study .crs-pipe-back { --pipe: var(--crs-back); --shine: #f4c5a2; }
+clinic-routing-study .crs-pipe path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+clinic-routing-study .crs-pipe-shadow { stroke: #050e0a; stroke-width: 9; }
+clinic-routing-study .crs-pipe-body { stroke: var(--pipe); stroke-width: 5.5; }
+clinic-routing-study .crs-pipe-light { stroke: var(--shine); stroke-width: 1.1; opacity: .8; }
+clinic-routing-study :is(.crs-origin,.crs-endpoint) { fill: var(--pipe); stroke: #061410; stroke-width: 2; }
+clinic-routing-study .crs-pipe[data-destination='off'] .crs-pipe-body { opacity: .59; }
+clinic-routing-study .crs-pipe[data-destination='off'] .crs-pipe-light { opacity: .25; }
+clinic-routing-study .crs-pipe[data-destination='off'] .crs-endpoint { fill: #13271f; stroke: var(--pipe); stroke-width: 2; }
+clinic-routing-study .crs-sockets {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  position: relative;
+  min-width: 0;
+  padding-left: 7px;
+}
+clinic-routing-study .crs-socket {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  color: #a9b8ae;
+  font-size: 11px;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+clinic-routing-study .crs-socket[data-connected='true'] { color: #f0efdf; font-weight: 600; }
+clinic-routing-study .crs-socket::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  width: 10px;
+  height: 31px;
+  transform: translateY(-50%);
+  border: 1px solid #829184;
+  background: linear-gradient(90deg, #0d1814 0, #3a4840 31%, #abb6a0 44%, #606f63 56%, #1f2d24 100%);
+  box-shadow: 2px 1px 2px #040b08;
+}
+clinic-routing-study .crs-assignments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 18px; margin-top: 13px; }
+clinic-routing-study .crs-assignment { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 6px 9px; font-size: 12px; --assignment: #3d725f; }
+clinic-routing-study .crs-assignment-back { --assignment: #855631; }
+clinic-routing-study .crs-assignment dt { color: var(--assignment); }
+clinic-routing-study .crs-assignment dd { color: var(--crs-ink); font-weight: 500; line-height: 1.25; }
+clinic-routing-study .crs-assignment[data-destination='off'] dd { color: var(--crs-dim); }
+clinic-routing-study .crs-status { font-size: 13px; color: var(--crs-ink); padding-top: 10px; min-height: 3.55em; }
+clinic-routing-study .crs-log {
+  margin-top: clamp(18px, 2.3vw, 31px);
+  padding-top: 17px;
+  border-top: 1px solid #aeb7a6;
+  --label-width: 76px;
+  --row-gap: 12px;
+}
+clinic-routing-study .crs-log-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 7px 23px; margin-bottom: 9px; }
+clinic-routing-study .crs-log-heading h3 { font-size: clamp(20px, 1.65vw, 23px); }
+clinic-routing-study .crs-log-heading button { border: 0; background: none; color: #486453; text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; font-size: 12px; cursor: pointer; min-height: 28px; }
+clinic-routing-study .crs-time { margin-left: calc(var(--label-width) + var(--row-gap)); }
+clinic-routing-study input[type='range'] { display: block; width: 100%; margin: 0 0 9px; height: 22px; accent-color: #557761; cursor: pointer; }
+clinic-routing-study .crs-history { display: grid; grid-template-columns: var(--label-width) minmax(0, 1fr); align-items: center; gap: 6px var(--row-gap); }
+clinic-routing-study .crs-row-label { font-size: 12px; color: var(--crs-dim); }
+clinic-routing-study .crs-track { --crs-panel: #579b84; position: relative; display: grid; grid-template-columns: repeat(var(--crs-sample-count, 115), minmax(0, 1fr)); height: 12px; overflow: visible; background: #dadccf; }
+clinic-routing-study .crs-track-back { --crs-panel: #c18452; }
+clinic-routing-study .crs-track [data-destination='algae'] { background: var(--crs-panel); }
+clinic-routing-study .crs-track [data-destination='clinic'] { background: var(--crs-clinic); }
+clinic-routing-study .crs-track [data-destination='standby'] { background: var(--crs-reserve); }
+clinic-routing-study .crs-track [data-destination='off'] { border-block: 1px solid #929d90; }
+clinic-routing-study .crs-history-cursor { position: absolute; left: var(--crs-position, 52.63%); top: -3px; height: 18px; width: 2px; transform: translateX(-50%); background: #1b2d24; box-shadow: 0 0 0 1px var(--crs-paper); }
+clinic-routing-study .crs-track-scale { grid-column: 2; position: relative; margin-top: 3px; height: 15px; font-size: 10px; color: var(--crs-dim); white-space: nowrap; }
+clinic-routing-study .crs-track-scale span { position: absolute; }
+clinic-routing-study .crs-track-scale span:first-child { left: 0; }
+clinic-routing-study .crs-track-scale span:nth-child(2) { left: 26.3158%; transform: translateX(-50%); }
+clinic-routing-study .crs-track-scale span:nth-child(3) { left: 68.4211%; transform: translateX(-50%); }
+clinic-routing-study .crs-track-scale span:last-child { right: 0; }
+clinic-routing-study .crs-legend { margin: 12px 0 0 calc(var(--label-width) + var(--row-gap)); display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 11px; color: var(--crs-dim); }
+clinic-routing-study .crs-legend span { display: inline-flex; align-items: center; gap: 6px; }
+clinic-routing-study .crs-legend i { width: 13px; height: 7px; background: var(--crs-clinic); }
+clinic-routing-study .crs-legend .crs-key-algae { background: linear-gradient(90deg, #579b84 0 50%, #c18452 50% 100%); }
+clinic-routing-study .crs-legend .crs-key-standby { background: var(--crs-reserve); }
+clinic-routing-study .crs-legend .crs-key-off { background: transparent; border: 1px solid #a7b2a4; }
+
+clinic-routing-study .crs-sheet {
+  color-scheme: light;
+  color: var(--crs-paper-ink);
+  background: var(--crs-paper);
+  margin: 0 clamp(17px, 2.7vw, 34px);
+  padding: clamp(19px, 2.45vw, 31px) 0 clamp(22px, 2.8vw, 35px);
+  border-top: 1px solid #aeb7a6;
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: 22px clamp(27px, 4vw, 58px);
+}
+clinic-routing-study .crs-calculation,
+clinic-routing-study .crs-candidates { min-width: 0; }
+clinic-routing-study .crs-sheet h3 { font-size: clamp(20px, 1.75vw, 25px); margin-bottom: 16px; }
+clinic-routing-study .crs-parameters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 18px; }
+clinic-routing-study .crs-parameters div { display: grid; grid-template-columns: 1fr; gap: 2px; }
+clinic-routing-study .crs-parameters dt { color: #465b4c; font-size: 12px; font-weight: 400; }
+clinic-routing-study .crs-parameters dd { color: #203a2e; font-size: 17px; font-variant-numeric: tabular-nums; line-height: 1.24; }
+clinic-routing-study .crs-budget { margin-top: 18px; padding-block: 13px 9px; border-top: 1px solid #a0ac98; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 19px; }
+clinic-routing-study .crs-budget > span { font-size: 13px; color: #324b3e; }
+clinic-routing-study .crs-budget strong { font-size: 23px; font-weight: 500; font-variant-numeric: tabular-nums; color: #213c31; line-height: 1.15; }
+clinic-routing-study .crs-formula { color: #455c4c; font-size: 12px; line-height: 1.4; }
+clinic-routing-study .crs-budget-scale { display: flex; justify-content: space-between; margin: 0 112px 2px 108px; color: #465b4c; font-size: 10px; }
+clinic-routing-study .crs-options { padding: 0; list-style: none; }
+clinic-routing-study .crs-option { display: grid; grid-template-columns: 100px minmax(30px, 1fr) 43px 54px; gap: 8px; min-height: 34px; align-items: center; font-size: 12px; }
+clinic-routing-study .crs-option + .crs-option { border-top: 1px solid #bac6b3; }
+clinic-routing-study .crs-option-name { min-width: 0; line-height: 1.2; }
+clinic-routing-study .crs-option-load { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+clinic-routing-study .crs-option-status { color: #4b6150; font-size: 10px; line-height: 1.27; text-align: right; }
+clinic-routing-study .crs-option[data-selected='true'] { font-weight: 600; }
+clinic-routing-study .crs-option[data-selected='true'] .crs-option-status { color: #235242; }
+clinic-routing-study .crs-option-bar { height: 8px; position: relative; background: #c9d1bf; }
+clinic-routing-study .crs-option-fill { display: block; width: var(--crs-load, 0%); height: 100%; background: #869582; }
+clinic-routing-study .crs-option[data-fits='false'] .crs-option-fill { background: #ad937b; }
+clinic-routing-study .crs-option[data-selected='true'] .crs-option-fill { background: #467968; }
+clinic-routing-study .crs-budget-marker { position: absolute; top: -3px; bottom: -3px; left: var(--crs-headroom, 0%); width: 1px; background: #243d31; }
+clinic-routing-study .crs-option-note { color: #465c4c; font-size: 12px; margin-top: 9px; line-height: 1.48; }
+clinic-routing-study .crs-footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; align-items: baseline; padding-top: 13px; border-top: 1px solid #9fac98; color: #455b4b; font-size: 12px; }
+clinic-routing-study .crs-footer a { color: #213f30; }
+@container (max-width: 760px) {
+  clinic-routing-study .crs-bench { grid-template-columns: 1fr; }
+  clinic-routing-study .crs-hardware { max-width: 560px; }
+  clinic-routing-study .crs-sheet { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 490px) {
+  clinic-routing-study .crs-assignments { grid-template-columns: 1fr; }
+  clinic-routing-study .crs-schematic { grid-template-columns: minmax(53px, .95fr) minmax(50px, 1.7fr) minmax(78px, 1.25fr); padding: 0 7px; }
+  clinic-routing-study .crs-source, clinic-routing-study .crs-socket { font-size: 11px; }
+  clinic-routing-study .crs-socket { padding-left: 9px; }
+  clinic-routing-study .crs-socket::before { left: -7px; width: 9px; }
+  clinic-routing-study .crs-sockets { padding-left: 4px; }
+  clinic-routing-study .crs-log { --label-width: 59px; --row-gap: 8px; }
+  clinic-routing-study .crs-track-scale span:nth-child(2), clinic-routing-study .crs-track-scale span:nth-child(3) { display: none; }
+  clinic-routing-study .crs-legend { margin-left: 0; gap: 6px 14px; }
+  clinic-routing-study .crs-option { grid-template-columns: 86px minmax(18px, 1fr) 36px 45px; gap: 6px; font-size: 11px; }
+  clinic-routing-study .crs-budget-scale { margin-left: 92px; margin-right: 93px; }
+}

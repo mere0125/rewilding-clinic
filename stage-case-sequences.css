@@ -1,0 +1,296 @@
+/* The same appointment in two channels, typeset against a single ledger. */
+#stage .slide.at-09 {
+  display: grid;
+  grid-template-columns: minmax(0,.88fr) minmax(0,1.18fr);
+  padding: 0;
+  gap: 0;
+  align-items: stretch;
+  color: #243931;
+  background: #e8e4d6;
+}
+.at-09 .date-window {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #3c3528;
+  isolation: isolate;
+}
+.at-09 .date-window .photograph { position: absolute; inset: 0; }
+.at-09 .date-window img { object-position: 56% 59%; filter: saturate(.84) brightness(.83); }
+.at-09 .date-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,#10172344,transparent 24%,transparent 82%,#27291e5b);
+  box-shadow: inset -7px 0 14px #24231862;
+}
+.at-09 .date-ledger {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: clamp(26px,5.4vh,75px) clamp(30px,5.25vw,94px);
+  background:
+    url("./assets/clinic-paper-fibres.webp") top left / 315px repeat,
+    linear-gradient(121deg,#e1ddce 0%,#f5efe1 72%,#e9e5d8);
+}
+#stage .at-09 .date-ledger h1 {
+  color: #233933;
+  font-size: clamp(2.15rem,min(4.3vw,8vh),5.65rem);
+  max-width: 14ch;
+  text-wrap: normal;
+  line-height: .94;
+}
+.at-09 .date-context {
+  font-size: clamp(.93rem,1.29vw,1.23rem);
+  color: #556761;
+  margin-top: .85rem;
+}
+.at-09 .date-register {
+  display: grid;
+  gap: clamp(17px,3.15vh,38px);
+  margin-top: clamp(23px,4.7vh,50px);
+  padding-left: clamp(13px,1.72vw,27px);
+  border-left: 1px solid #69796970;
+}
+.at-09 .date-entry { position: relative; color: #655042; }
+.at-09 .date-entry::before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 9px;
+  left: calc(-1 * clamp(13px,1.72vw,27px) - 3px);
+  top: 4px;
+  border-radius: 1px;
+  background: #85715c;
+}
+.at-09 .date-entry-open { color: #285945; }
+.at-09 .date-entry-open::before {
+  background: #467961;
+  box-shadow: 0 0 13px #73998288;
+  animation: date-release 1s .8s ease-out both;
+}
+@keyframes date-release {
+  0% { box-shadow: 0 0 0 0 #468c60a0; }
+  100% { box-shadow: 0 0 0 12px #468c6000; }
+}
+.at-09 .date-line, .at-09 .date-terms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem .75rem;
+  align-items: baseline;
+}
+.at-09 .date-line { font-size: clamp(.8rem,1.1vw,1.06rem); }
+.at-09 .date-source { font-weight: 600; }
+.at-09 .date-duration {
+  font: 400 clamp(.93rem,1.45vw,1.42rem)/1.2 var(--serif);
+  white-space: nowrap;
+}
+#stage .at-09 .date-entry .label {
+  color: inherit;
+  margin: .39em 0 .3em;
+  font-size: clamp(1.42rem,2.44vw,2.85rem);
+  line-height: 1.02;
+}
+.at-09 .date-terms { font-size: clamp(.84rem,1.16vw,1.2rem); }
+.at-09 .date-booked {
+  margin: clamp(24px,5.7vh,68px) 0 0;
+  font: italic 400 clamp(1.41rem,2.39vw,2.73rem)/1.02 var(--serif);
+  color: #263d34;
+}
+
+/* The three exposures share one wall, with Friday given the largest opening. */
+#stage .slide.at-18, #stage .slide.at-20 {
+  display: grid;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  place-items: stretch;
+  padding: clamp(22px,4vh,48px) clamp(25px,4vw,74px);
+  gap: 0;
+  background: #12201d;
+  color: #f0e9d9;
+}
+.at-18 .stay-sequence, .at-20 .friday-study {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+.at-18 .stay-sequence {
+  grid-template-rows: auto minmax(0,1fr);
+  gap: clamp(12px,2.8vh,33px);
+}
+#stage .at-18 .stay-sequence h1, #stage .at-20 .friday-masthead h1 {
+  font-size: clamp(2.13rem,min(4.8vw,7.3vh),5.9rem);
+  color: #f3ecdc;
+  line-height: .98;
+  margin: 0;
+}
+.at-18 .stay-windows {
+  display: grid;
+  grid-template-columns: .88fr 1.48fr .88fr;
+  gap: clamp(6px,1.1vw,22px);
+  min-height: 0;
+}
+.at-18 .stay-exposure {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(0,1fr) auto;
+}
+.at-18 .stay-exposure .photograph {
+  min-height: 0;
+  background: #0c1514;
+  overflow: hidden;
+}
+#stage .at-18 .stay-exposure .stay-scene { position: relative; min-height: 0; overflow: hidden; }
+.at-18 .stay-scene > .photograph { position: absolute; inset: 0; }
+#stage .at-18 .stay-scene :is(.photograph img, .stay-cinema) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.at-18 .stay-cinema { position: absolute; inset: 0; display: block; }
+.at-18 .stay-exposure-1 img { object-position: 53% 51%; }
+.at-18 .stay-exposure-2 img { object-position: 50% 48%; }
+.at-18 .stay-exposure-3 img { object-position: 46% 66%; }
+.at-18 .stay-exposure .caption-group {
+  min-height: clamp(55px,10vh,92px);
+  margin: 0;
+  padding: clamp(10px,1.8vh,24px) clamp(5px,.8vw,12px) 0;
+}
+#stage .at-18 .stay-exposure .caption-group h2 {
+  font-size: clamp(1.12rem,1.87vw,2.13rem);
+  color: #dce5d9;
+}
+#stage .at-18 .stay-exposure-2 .caption-group h2 { color: #f4ca98; }
+.at-18 .stay-exposure .caption-group p {
+  margin-top: .34rem;
+  color: #e0dfd1;
+  font-size: clamp(.84rem,1.28vw,1.26rem);
+}
+/* Keep both model runs visible while the original handover log sits beside them. */
+#stage .slide.at-20 { background: #1a231f; }
+.at-20 .friday-study {
+  grid-template: auto minmax(0,1fr) / minmax(0,1fr) minmax(160px,19%);
+  gap: clamp(14px,2.7vh,32px) clamp(14px,1.8vw,32px);
+}
+.at-20 .friday-masthead {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: .7rem 1.3rem;
+}
+.at-20 .friday-room, .at-20 .friday-clock {
+  margin: .51rem 0 0;
+  color: #d5dbcc;
+  font-size: clamp(.92rem,1.36vw,1.3rem);
+}
+.at-20 .friday-clock { margin: 0; font-variant-numeric: tabular-nums; }
+.at-20 .friday-comparison {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #efe6d6;
+  font: 400 clamp(1.19rem,2.08vw,2.15rem)/1 var(--serif);
+  display: grid;
+  grid-template-columns: 1fr 0 1fr;
+  align-items: center;
+  justify-items: center;
+}
+.at-20 .weather-direction { color: #a3a99a; transform: translateX(-50%); }
+.at-20 .friday-case { min-width: 0; }
+.at-20 .friday-view { position: relative; }
+.at-20 .friday-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.at-20 .friday-route :is(path,circle) { fill: none; stroke-linecap: round; }
+.at-20 .friday-route .route-outline { stroke: #ffad6a; stroke-width: 6; opacity: .8; }
+.at-20 .friday-route .route-sweep {
+  stroke: #ffe1ab;
+  stroke-width: 9;
+  stroke-dasharray: .11 .89;
+  stroke-dashoffset: .13;
+  animation: show-back-route 2.35s .3s cubic-bezier(.43,.15,.28,.95) both;
+}
+.at-20 .friday-route circle { stroke: #ffd4a0; stroke-width: 4; filter: drop-shadow(0 0 5px #17120fa0); }
+@keyframes show-back-route {
+  from { stroke-dashoffset: .13; opacity: 0; }
+  33% { opacity: 1; }
+  91% { opacity: 1; }
+  to { stroke-dashoffset: -.93; opacity: 0; }
+}
+.at-20 .friday-destination {
+  display: flex;
+  gap: .25rem .62rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: .56rem 0 0;
+  color: #ffe0b3;
+  font-size: clamp(.81rem,1.53vw,1.34rem);
+}
+.at-20 .friday-destination small {
+  color: #cbd0c1;
+  font-size: .74em;
+}
+.at-20 .friday-destination strong { font-weight: 500; }
+.at-20 .friday-exposure {
+  grid-column: 1;
+  min-width: 0;
+  align-self: center;
+  transform: translateY(-2vh);
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(5px,.72vw,13px);
+}
+.at-20 .friday-exposure .photograph {
+  background: #111b18;
+  min-height: 0;
+  aspect-ratio: 1120 / 872;
+}
+.at-20 .friday-exposure img { height: 100%; object-fit: contain; }
+.at-20 .friday-record {
+  align-self: center;
+  transform: translateY(-2vh);
+  color: #dde0d4;
+  display: grid;
+  gap: .64rem;
+}
+.at-20 .friday-record p {
+  margin: 0;
+  font: 400 clamp(.98rem,1.52vw,1.64rem)/1.06 var(--serif);
+}
+.at-20 .friday-record .photograph {
+  width: 100%;
+  overflow: hidden;
+  min-height: 0;
+  background: transparent;
+  box-shadow: 0 8px 22px #0a100b65;
+}
+.at-20 .friday-record img { height: auto; object-fit: contain; }
+
+@media (max-width: 760px) {
+  #stage .slide.at-09 { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(150px,29vh) auto; }
+  .at-09 .date-window img { object-position: center 72%; }
+  .at-09 .date-ledger { padding: 1.25rem 1.4rem 2rem; }
+  #stage .at-09 .date-ledger h1 { max-width: none; }
+  .at-09 .date-register { margin-top: 1.35rem; gap: 1.04rem; }
+  .at-09 .date-booked { margin-top: 1.2rem; }
+  .at-18 .stay-windows { grid-template-columns: 1fr 1.15fr 1fr; }
+  .at-18 .stay-exposure img { object-position: center; }
+  .at-20 :is(.friday-exposure,.friday-record) { transform: none; }
+  .at-18 .stay-exposure-3 img { object-position: 39% 63%; }
+  .at-20 .friday-study { grid-template: auto auto auto / minmax(0,1fr); align-content: start; }
+  .at-20 .friday-record { grid-row: 3; grid-column: 1; width: min(50%,220px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-09 .date-entry-open::before { animation: none; }
+  .at-20 .friday-route .route-sweep { display: none; }
+  .at-18 .stay-cinema { display: none; }
+}

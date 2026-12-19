@@ -1,0 +1,170 @@
+#stage .slide.at-12 {
+  --culture-ink: #e8ecdb;
+  display: grid;
+  grid-template-columns: minmax(250px,.83fr) minmax(0,1.65fr);
+  align-items: center;
+  gap: clamp(22px,3.9vw,66px);
+  padding: clamp(16px,4.6vh,58px) var(--margin);
+  color: var(--culture-ink);
+  background: radial-gradient(ellipse at 74% 37%,#38504a 0,#20332d 48%,#172621 84%);
+}
+#stage .at-12 .culture-copy h1 {
+  font-size: clamp(2.1rem,4.66vw,5.35rem);
+  text-wrap: pretty;
+}
+#stage .at-12 .culture-witness .caption-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#stage .at-12 .culture-witness {
+  display: grid;
+  gap: clamp(.65rem,2.1vh,1.32rem);
+}
+#stage .at-12 .culture-witness .label { color: #d5e1cb; }
+#stage .at-12 .culture-witness .caption-group:nth-child(2) .label { color: #bad98e; }
+#stage .at-12 .culture-witness .caption-group:nth-child(3) .label { color: #edc79b; }
+#stage .at-12 .culture-witness .caption-group p { color: #e0e5d8; }
+
+#stage .at-12 .culture-witness .label { transition: color .36s ease; }
+#stage .at-12:has(clinic-exchange[data-beat=garment]) .culture-witness .caption-group:first-child .label {
+  color: #f2edcf;
+}
+#stage .at-12:has(clinic-exchange[data-beat=transfer]) .culture-witness .caption-group:nth-child(2) .label {
+  color: #e1efac;
+}
+
+.culture-observation {
+  position: relative;
+  height: min(74vh,780px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #23382f;
+  box-shadow: 0 1px 0 #8397838f,0 11px 30px #09140eb3;
+}
+.culture-observation clinic-exchange, .culture-observation canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.culture-observation::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-shadow: inset 0 0 1.35rem #0c180f9e,inset 0 0 0 1px #b6cab177;
+}
+#stage .at-12 .culture-observation > .culture-original {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  height: auto;
+  margin: 0;
+  background: #1b2d25;
+  outline: 0;
+  box-shadow: none;
+}
+#stage .at-12 .culture-original img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+#stage .at-12 .culture-observation > .culture-original {
+  transition: opacity .38s ease;
+}
+#stage .at-12 clinic-exchange[data-render="ready"] + .culture-original {
+  pointer-events: none;
+  opacity: 0;
+}
+
+#stage .slide.at-13 {
+  display: grid;
+  grid-template-columns: minmax(210px,.75fr) minmax(0,2.08fr);
+  align-items: center;
+  gap: clamp(24px,4vw,76px);
+  padding: clamp(18px,3.5vh,48px) var(--margin);
+  color: #eee9d9;
+  background: radial-gradient(ellipse at 83% 31%,#614a34 0,#3b3025 49%,#28251d 85%);
+}
+#stage .at-13 .pantry-copy h1 {
+  font-size: clamp(2.4rem,4.65vw,5.7rem);
+  text-wrap: pretty;
+  color: #f6efdc;
+}
+#stage .at-13 .pantry-copy .kicker { color: #a6b39b; }
+#stage .at-13 .pantry-copy .caption-group {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+#stage .at-13 .pantry-copy .caption-group p { max-width: 28ch; }
+#stage .at-13 .pantry-copy > :is(.pantry-before,.pantry-feeding,.pantry-serving) {
+  margin-top: clamp(.65rem,2.4vh,1.65rem);
+  transition: color 1.2s ease;
+}
+#stage .at-13 .pantry-copy .label { color: #e5c39c; }
+#stage .at-13[data-kitchen-stage=serving] .pantry-serving .label { color: #fbdd9b; }
+#stage .at-13[data-kitchen-stage=serving] .pantry-feeding .label { color: #c2baa2; }
+.pantry-window {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(79vh,790px);
+  background: #392e21;
+  box-shadow: 0 0 0 1px #977450ad,0 17px 42px #120f0ed4;
+}
+.pantry-window::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 2.4rem #25140c6c,inset 0 0 0 1px #d3a77669;
+}
+.pantry-stills, clinic-kitchen, clinic-kitchen canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pantry-stills {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 4px;
+}
+#stage .at-13 .pantry-stills .photograph {
+  height: 100%;
+  background: #302515;
+  outline: 0;
+}
+#stage .at-13 .pantry-stills img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+}
+.pantry-window:has(clinic-kitchen:is([data-render=loading],[data-render=ready])) .pantry-stills {
+  visibility: hidden;
+}
+clinic-kitchen { opacity: 0; transition: opacity .32s ease; }
+clinic-kitchen[data-render=ready] { opacity: 1; }
+
+@media (max-width: 760px) {
+  #stage .slide:is(.at-12,.at-13) {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    align-content: start;
+  }
+  .culture-observation { height: clamp(185px,35vh,330px); }
+  #stage .at-12 .culture-witness { gap: .55rem; }
+  .pantry-window { min-height: clamp(270px,73vw,530px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  clinic-kitchen { display: none; }
+  #stage .at-13 .pantry-copy > * { transition: none; }
+}

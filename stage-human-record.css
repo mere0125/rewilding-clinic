@@ -1,0 +1,233 @@
+/* The neighborhood's records use the surfaces and light of Lin's room. */
+#stage .at-05 .reciprocity-arrows span::before {
+  inset-inline: calc(50% - 2px);
+  background:
+    linear-gradient(180deg,transparent 30%,#fff8dc 46%,transparent 65%) 50% 100% / 100% 210%,
+    linear-gradient(90deg,#162a23,currentColor 70%,#cde2cc);
+  border-radius: 2px 2px 0 0;
+  animation: reciprocity-flow 3.4s cubic-bezier(.44,0,.28,1) infinite;
+}
+
+#stage .at-05 .reciprocity-arrows span:last-child::before { animation-delay: -.95s; }
+#stage .at-05 .reciprocity-arrows span::after {
+  background: linear-gradient(105deg,currentColor 46%,#f9f0d4 48%,currentColor 95%);
+}
+@keyframes reciprocity-flow {
+  0% { background-position: 50% 100%,50% 0; }
+  73%,100% { background-position: 50% 0,50% 0; }
+}
+
+#stage .slide.at-07 {
+  background:
+    linear-gradient(109deg,#14231ff2 7%,#26332a98 51%,#312619ef 100%),
+    url('./assets/lin-desktop-oak.jpg') center 47% / cover;
+}
+
+#stage .at-07 .booking-spread { align-items: center; }
+#stage .at-07 .booking-lead {
+  color: #f1e6cd;
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+#stage .at-07 .room-print .photograph {
+  background: #1b2823;
+  outline: 0;
+  box-shadow: 0 2px 3px #0b100e,0 18px 42px #08100dcc;
+}
+
+#stage .at-07 .room-print .print-caption { margin-block-start: .8rem; color: #cad6c1; }
+
+#stage .at-07 .paper-slips {
+  position: relative;
+  isolation: isolate;
+  gap: clamp(12px,2.25vw,34px);
+  align-items: stretch;
+}
+
+#stage .at-07 .paper-slips::before {
+  content: "";
+  position: absolute;
+  inset: 1rem -1.25rem -.9rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 77% 47%,#e5b66a35,transparent 67%);
+}
+
+#stage .at-07 .receipt {
+  position: relative;
+  min-height: clamp(178px,31vh,276px);
+  border-radius: 0;
+  align-self: start;
+  color: #24372c;
+  padding: clamp(14px,2vw,28px);
+  background:
+    repeating-linear-gradient(106deg,transparent 0 3px,#856a450d 3px 4px,transparent 4px 7px),
+    linear-gradient(143deg,#f3efd9,#d7ded0);
+  box-shadow: 2px 3px #675d4c,4px 14px 27px #101712aa;
+}
+
+#stage .at-07 .receipt .kicker { border: 0; padding: 0; margin-block-end: .8rem; color: #51614d; }
+#stage .at-07 .receipt .label { color: #263d31; }
+#stage .at-07 .receipt-days {
+  margin: 1.1rem -.2rem .8rem;
+  padding: .32rem 0;
+  gap: 2px;
+  background: #bdcbbf;
+  box-shadow: inset 0 1px 3px #61756055;
+}
+#stage .at-07 .receipt-days span { background: #dbe5d3; color: #273c31; }
+#stage .at-07 .receipt.waitlist {
+  background:
+    repeating-linear-gradient(0deg,transparent 0 4px,#9d693719 4px 5px),
+    linear-gradient(143deg,#eedbb3,#e1c49c);
+  color: #493624;
+  clip-path: polygon(0 0,100% 0,100% 97%,96% 100%,92% 97%,88% 100%,84% 97%,80% 100%,
+    76% 97%,72% 100%,68% 97%,64% 100%,60% 97%,56% 100%,52% 97%,48% 100%,44% 97%,
+    40% 100%,36% 97%,32% 100%,28% 97%,24% 100%,20% 97%,16% 100%,12% 97%,8% 100%,4% 97%,0 100%);
+  padding-bottom: clamp(22px,3.5vh,38px);
+}
+#stage .at-07 .receipt.waitlist :is(.label,.kicker) { color: #644a32; }
+#stage .at-07 .receipt-clock {
+  width: fit-content;
+  padding: .32rem .52rem;
+  color: #ffe5ab;
+  background: #624630;
+  box-shadow: inset 0 1px 4px #382719aa;
+  font-variant-numeric: tabular-nums;
+  text-wrap: nowrap;
+}
+
+#stage .slide.at-09 .thursday-room img { object-position: 44% 54%; }
+#stage .slide.at-09 .thursday-room::after {
+  background:
+    linear-gradient(90deg,#171e15e8 2%,#1520168c 36%,#16201535 61%,#141d12a8),
+    radial-gradient(ellipse at 70% 64%,#bc93523b,transparent 59%);
+}
+#stage .at-09 .thursday-register {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(12px,1.45vw,19px);
+  overflow: visible;
+  background:
+    repeating-linear-gradient(132deg,#e9d7af10 0 1px,transparent 1px 4px),
+    linear-gradient(141deg,#866b4d,#574530 63%,#7b6548);
+  outline: none;
+  box-shadow: 0 2px #311f16,7px 11px 0 #160e09b0, 0 24px 60px #11150fbc;
+  border-radius: 3px;
+}
+#stage .at-09 .thursday-register section {
+  position: relative;
+  border: 0;
+  padding: clamp(12px,2vw,25px);
+  background:
+    repeating-linear-gradient(104deg,transparent 0 3px,#ac7f4b0a 3px 4px,transparent 4px 8px),
+    linear-gradient(144deg,#eee1ca,#d7b796);
+  color: #3f2f23;
+  box-shadow: 0 7px 12px #2e251a77;
+}
+#stage .at-09 .thursday-register section + section {
+  margin-block-start: clamp(9px,1.75vh,20px);
+  background:
+    repeating-linear-gradient(97deg,transparent 0 3px,#68715b0d 3px 4px,transparent 4px 8px),
+    linear-gradient(144deg,#f3edd7,#d4ddcb);
+  color: #263c32;
+}
+#stage .at-09 .thursday-register .thursday-label {
+  border: 0;
+  padding: 0;
+}
+#stage .at-09 .thursday-register .date {
+  width: fit-content;
+  padding: .3em .55em .24em;
+  color: #493a29;
+  background: #f6ecd281;
+  box-shadow: inset 0 1px 2px #8d7b6759;
+}
+#stage .at-09 .thursday-register section + section .date {
+  background: #e5ecda;
+  color: #284236;
+}
+#stage .at-09 .thursday-register .thursday-booked {
+  position: relative;
+  width: fit-content;
+  margin: clamp(10px,1.7vh,19px) 0 0 auto;
+  padding: .32rem .95rem .25rem;
+  color: #293e2c;
+  background: #e2e5cc;
+  box-shadow: 1px 3px 7px #21160d82;
+  font-size: clamp(1.13rem,2.2vw,2rem);
+  rotate: -1.8deg;
+}
+
+@media (min-width: 761px) {
+  #stage .slide.at-03 {
+    background:
+      radial-gradient(ellipse at 52% 57%,#675137b5,transparent 51%),
+      linear-gradient(90deg,#29251bef,#181b15cc 47%,#26241ae5),
+      url('./assets/lin-desktop-oak.jpg') center / cover;
+  }
+  #stage .at-03 .inventory-exposure {
+    border: 5px solid #8b7357;
+    outline: 1px solid #bcad8b;
+    outline-offset: 0;
+    box-shadow: 4px 9px 0 #261e16,0 22px 58px #141108d0;
+  }
+  #stage .at-03 .inventory-exposure img { filter: contrast(1.02) brightness(1.08); }
+  #stage .at-03 .inventory-exposure .exposure-second {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.25s cubic-bezier(.44,.08,.32,1);
+  }
+  #stage .at-03 .inventory-exposure.after .exposure-second { clip-path: inset(0); }
+
+  #stage .at-04 .season-window {
+    position: relative;
+    padding: clamp(5px,.7vw,10px);
+    border-radius: .52rem;
+    background: linear-gradient(154deg,#c0d0c1,#687e76 39%,#273731 78%,#5c6e57);
+    box-shadow: 0 27px 50px #0a1111ab,0 4px 3px #101b17, inset 0 1px 1px #e0ede4c0;
+  }
+  #stage .at-04 .season-window .weather-exposure { border-radius: .18rem; box-shadow: none; }
+  #stage .at-04 .season-window .weather-exposure img { filter: contrast(1.08) brightness(1.06); }
+  #stage .at-04 .season-window::after {
+    content: "";
+    position: absolute;
+    inset: 6% 5% auto;
+    height: 29%;
+    pointer-events: none;
+    background: linear-gradient(154deg,#e8faff1c, transparent 55%);
+  }
+
+  #stage .at-07 .booking-spread {
+    grid-template-columns: minmax(216px,.89fr) minmax(0,1.21fr);
+    gap: clamp(26px,4.9vw,82px);
+  }
+  #stage .at-07 .room-print .photograph {
+    height: min(52vh,490px);
+    box-shadow: 4px 5px 0 #684e36,0 16px 34px #101410cd;
+  }
+  #stage .at-07 .receipt.waitlist { margin-block-start: clamp(17px,3.3vh,32px); }
+  #stage .at-09 .thursday-register { max-width: min(100%,640px); justify-self: end; }
+  #stage .at-09 .thursday-register section:nth-of-type(2) { margin-inline: -.42rem 0; }
+
+  #stage .at-10 .intake-spread {
+    grid-template-columns: minmax(200px,.78fr) minmax(0,2.22fr);
+    align-items: center;
+  }
+  #stage .at-10 .intake-views {
+    grid-template-columns: minmax(0,1.86fr) minmax(0,1fr);
+    gap: clamp(5px,.85vw,14px);
+    padding: clamp(5px,.75vw,12px);
+    background: linear-gradient(145deg,#667e71,#152923 32%,#101e19);
+    box-shadow: 0 1px 3px #cad5ba8a,0 17px 52px #0d1b17db;
+  }
+  #stage .at-10 .intake-views .photograph { outline: 0; }
+  #stage .at-10 .intake-views :is(.intake-plan,.intake-courtyard) img { object-fit: contain; }
+  #stage .at-10 .intake-views :is(.intake-fitting,.intake-connectors) { background: #28362c; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stage .at-05 .reciprocity-arrows span::before { animation: none; }
+  #stage .at-03 .inventory-exposure .exposure-second { transition: none; }
+}

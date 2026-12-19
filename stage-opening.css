@@ -1,0 +1,161 @@
+/* Street, reception, inventory and the clinic's first observation rooms. */
+.at-01 .entrance-view > .photograph img,
+.at-02 .street-image > .photograph img {
+  filter: brightness(1.07) saturate(.90) contrast(1.06);
+}
+
+.at-01 .entrance-view .visit-canvas,
+.at-02 .street-image .visit-canvas {
+  filter: brightness(1.08) saturate(.9);
+}
+
+.at-01 .entrance-sign {
+  background:
+    linear-gradient(142deg,#fff9e3b3,transparent 48%,#7d8c620c 77%),
+    #e1e0cb;
+  box-shadow: inset 0 0 0 1px #f4efd7, inset 0 0 0 7px #c0c4a5,
+    4px 5px 0 2px #263a30, 14px 24px 62px #0d171dcc;
+}
+
+.at-01 .entrance-sign .opening-credit { color: #334b3c; }
+
+#stage .at-02 .street-image::after {
+  background: linear-gradient(0deg,#101c19 0%,#101c19ed 19%,#101c198c 33%,transparent 57%);
+}
+
+.at-02 .street-caption .kicker,
+.at-02 .street-caption .street-small { color: #d1dfcd; }
+.at-02 .street-caption .caption-group .label { color: #f3ead4; }
+.at-02 .street-caption .caption-group p { color: #f0f3e9; }
+
+#stage .folio-side.at-03 {
+  background: radial-gradient(ellipse at 51% 49%,#433223 0%,#211c16 53%,#181c16 100%);
+}
+
+.at-03 .inventory-exposure {
+  outline: 1px solid #b4956c;
+  outline-offset: -1px;
+  box-shadow: 0 0 0 5px #211f174f, 0 17px 48px #090d0a9c;
+}
+
+.at-03 .inventory-exposure img { filter: saturate(.90) contrast(1.07) brightness(1.04); }
+.at-03 .inventory-intro .leaf-heading h1 { overflow-wrap: normal; hyphens: none; }
+.at-03 .inventory-intro .label { color: #eacb9f; }
+.at-03 .exposure-captions .caption-group + .caption-group { margin-top: 0; }
+.at-03 .exposure-captions .label { color: #eadcc2; }
+.at-03 .caption-group p { color: #eee9da; }
+
+#stage .folio-side.at-04 {
+  background: radial-gradient(ellipse at 27% 50%,#253d3c 0%,#172826 44%,#111d1b 90%);
+}
+
+#stage .folio-side.at-04.after-exposure {
+  background: radial-gradient(ellipse at 27% 50%,#50432b 0%,#2e2a20 42%,#1d2119 92%);
+}
+
+.at-04 .season-window {
+  padding: clamp(5px,.7vw,11px);
+  background: linear-gradient(131deg,#8d9d8e,#43584f 45%,#97ac9a 100%);
+  box-shadow: 0 16px 56px #071714c2, inset 0 0 0 1px #a5b7a5;
+}
+
+.at-04.after-exposure .season-window {
+  background: linear-gradient(131deg,#b49e71,#615237 45%,#bfa778 100%);
+}
+
+.at-04 .weather-exposure img { filter: contrast(1.08) brightness(1.04); }
+
+.at-05 .observation-window img,
+.at-05 .observation-window > .scene-window { filter: brightness(1.10) saturate(.86); }
+
+#stage .at-05 .reciprocity-notes .label { color: #dcecdc; }
+#stage .at-05 .reciprocity-notes p { color: #f3f6ea; }
+.at-05 .reciprocity-arrows span:first-child { color: #b5ddc4; }
+.at-05 .reciprocity-arrows span:last-child { color: #e9c593; }
+
+#stage .slide.at-06 {
+  color: #f1eddb;
+  background: radial-gradient(ellipse at 53% 64%,#344a3e 0%,#152621 56%,#111b17 100%);
+}
+
+.at-06 .system-in, .at-06 .system-out {
+  background: #172b24;
+  box-shadow: inset 0 0 0 1px #7fa08a, inset 0 3px 0 #b2c6af;
+}
+
+.at-06 .system-out {
+  background: #302b21;
+  box-shadow: inset 0 0 0 1px #a79069, inset 0 3px 0 #d8b989;
+}
+
+.at-06 .system-out .label { color: #efcf9d; }
+
+.at-06 .system-room {
+  background: #dce8d8;
+  box-shadow: inset 0 0 0 1px #bccfba;
+}
+
+.at-06 .system-room:nth-child(2) { background: #ecddbd; }
+.at-06 .system-room:nth-child(3) { background: #d6e7e0; }
+.at-06 .system-room img { filter: brightness(1.08) saturate(.9); }
+.at-06 .system-caption { color: #dae5d6; }
+
+@media (min-width: 761px) {
+  #stage .at-02 .street-caption {
+    align-items: start;
+    gap: clamp(22px,4vw,69px);
+    padding-top: clamp(25px,3.75vh,52px);
+    background: linear-gradient(90deg,#172722f2,#182621e9 65%,#101e1ad9);
+    box-shadow: 0 -1px 0 #c9d5bf57, 0 -13px 38px #0c17174f;
+  }
+
+  .at-02 .street-atlas-title .leaf-heading h1 {
+    max-width: 16ch;
+    font-size: clamp(2rem,4.15vw,5.1rem);
+  }
+
+  #stage .folio-side.at-03 {
+    grid-template-columns: minmax(0,1.04fr) minmax(0,1.15fr) minmax(0,.72fr);
+    gap: clamp(18px,3.2vw,60px);
+  }
+
+  .at-03 .inventory-intro .leaf-heading h1 {
+    font-size: clamp(1.85rem,4.25vw,5.35rem);
+  }
+
+  .at-03 .inventory-exposure {
+    height: min(74vh, 55vw, 820px);
+    background: #211e17;
+  }
+
+  .at-03 .inventory-exposure img { object-fit: contain; }
+
+  #stage .slide.at-05 { align-items: center; }
+  .at-05 .care-print { inset-inline-start: 18%; }
+  .at-05 .margin-copy {
+    padding: clamp(17px,3vh,40px) clamp(20px,3vw,44px);
+    background: linear-gradient(136deg,#142d24f0,#10201cdd);
+    box-shadow: inset 0 0 0 1px #adc8b954, 0 14px 32px #080e0a67;
+  }
+
+  .at-05 .margin-copy h1 {
+    max-width: 11ch;
+    font-size: clamp(2.4rem,5.3vw,6rem);
+  }
+
+  .at-05::after {
+    background: linear-gradient(90deg,#0b1814 1%,#0b1814b2 22%,transparent 65%),
+      linear-gradient(0deg,#0d1914a6,transparent 26%);
+  }
+
+  .at-06 .system-branches::before, .at-06 .system-branches::after {
+    --manifold: #b5d1ba;
+    background:
+      linear-gradient(var(--manifold),var(--manifold)) center / 100% 2px no-repeat,
+      linear-gradient(var(--manifold),var(--manifold)) center / 2px 67% no-repeat,
+      linear-gradient(var(--manifold),var(--manifold)) right 16.6% / 50% 2px no-repeat,
+      linear-gradient(var(--manifold),var(--manifold)) right 83.4% / 50% 2px no-repeat;
+  }
+
+  .at-06 .system-branches::after { --manifold: #d9bc8c; }
+}

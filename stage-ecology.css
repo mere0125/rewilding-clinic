@@ -1,0 +1,116 @@
+/* The living systems have their own pace. Air switches paths for servicing.
+   The grain over the starter plate follows only the existing glass vessel. */
+@media (min-width:761px) {
+  #stage .slide.at-14 {
+    --service-gutter: clamp(15px,2.2vw,38px);
+    background:
+      radial-gradient(ellipse at 76% 53%,#e9eee0b3,transparent 65%),
+      #d5dfd1;
+  }
+
+  #stage .at-14 .section-plates {
+    grid-template-rows: min(23vh,261px) min(50vh,510px);
+    gap: var(--service-gutter);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  #stage .at-14 .section-plates > .photograph:first-child {
+    justify-self: end;
+    width: min(100%,34vh,390px);
+    background:
+      linear-gradient(135deg,#22322b,#17231e 47%,#334f46);
+    outline: 1px solid #849d8e;
+    box-shadow: 3px 4px #55736482,0 13px 30px #203a365a;
+  }
+
+  #stage .at-14 .section-plates .section-print {
+    z-index: 0;
+    position: relative;
+    display: block;
+    border: 1px solid #a6b6a3;
+    background:
+      linear-gradient(172deg,#f9f7e8 17%,#e2e9d9);
+    box-shadow: inset 0 0 0 5px #f0f0df, 2px 3px #758e7b7f, 0 18px 38px #26473a62;
+  }
+  #stage .at-14 .section-print img {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+    filter: contrast(1.04);
+  }
+  .at-14 .section-print::before,
+  .at-14 .section-print::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: center / contain no-repeat;
+  }
+  .at-14 .section-print::before {
+    background-image: url("./assets/section-filter-light.png");
+    animation: ecology-filter-route 8.8s both;
+  }
+  .at-14 .section-print::after {
+    background-image: url("./assets/section-bypass-light.png");
+    animation: ecology-bypass-route 8.8s both;
+  }
+  @keyframes ecology-filter-route {
+    0% { opacity: .40; }
+    18%, 53% { opacity: 1; }
+    68%, 100% { opacity: .16; }
+  }
+  @keyframes ecology-bypass-route {
+    0%, 53% { opacity: 0; }
+    68%, 100% { opacity: 1; }
+  }
+
+  /* Two real image positions light the kitchen in sequence, like the before
+     and after views on a studio contact strip. */
+  #stage .at-13 .kitchen-spread > div {
+    position: relative;
+    padding: 0 0 12px;
+    background:
+      repeating-linear-gradient(90deg,#e7b47714 0 1px,transparent 1px 17px),
+      linear-gradient(115deg,#322719,#39291a 86%,#573c25);
+    box-shadow: inset 0 0 0 1px #c19b6444, 0 12px 27px #0b0a066c;
+  }
+  #stage .at-13 .kitchen-spread .photograph {
+    height: min(47vh,550px);
+    outline: 0;
+    padding: 6px;
+    box-shadow: none;
+    border-bottom: 1px solid #cba974;
+  }
+  #stage .at-13 .kitchen-spread > div > :is(.caption-group,.label) {
+    padding-inline: .72rem;
+  }
+  .at-13 .kitchen-spread > div:first-child .photograph::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    pointer-events: none;
+    background: url("./assets/starter-glass-grain.png") center / contain no-repeat;
+  }
+  #stage .at-13 .kitchen-spread > div:nth-child(2) .photograph {
+    background: linear-gradient(135deg,#b2975e,#6e5035 43%,#bf9b65 98%);
+  }
+
+  #stage .at-11 .partner-spread > div:last-child .photograph {
+    background: radial-gradient(ellipse at 53% 70%,#456f5d66,#152d27 67%);
+  }
+  #stage .at-11 .partner-spread > div:last-child img {
+    filter: brightness(1.14) contrast(1.1) saturate(.86);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .at-14 .section-print::before { animation: none; opacity: .67; }
+  .at-14 .section-print::after { animation: none; opacity: .44; }
+}

@@ -1,0 +1,251 @@
+/* The clinic reads its heat allowance in three calibrated glass ampoules. */
+#stage .at-19 .thermal-room {
+  inset: 0 0 0 28%;
+  opacity: 1;
+  background: #182b22;
+}
+
+#stage .at-19 .thermal-room img {
+  object-position: 65% 48%;
+  filter: saturate(.82) contrast(1.08);
+}
+
+#stage .at-19::after {
+  background:
+    linear-gradient(90deg, #152e27 10%, #152e27d9 38%, #11271e2c 83%),
+    linear-gradient(0deg, #101d17f5 6%, #122419db 27%, transparent 73%),
+    linear-gradient(180deg, #11221ec2 0%, transparent 35%);
+}
+
+#stage .at-19 .thermal-layout {
+  grid-template-columns: minmax(0, 1.7fr) minmax(222px, .84fr);
+  align-items: end;
+  gap: clamp(22px, 5vw, 80px);
+}
+
+#stage .at-19 .thermal-instrument {
+  --vessel-depth: clamp(154px, 33vh, 300px);
+  --calibration-gutter: clamp(101px, 12vw, 154px);
+  position: relative;
+  border: 0;
+  border-radius: 7px 7px 5px 5px;
+  outline: 0;
+  padding: clamp(17px, 2.25vw, 35px);
+  background:
+    radial-gradient(ellipse at 17% 18%, #4c6355 0%, #2a453a76 41%, transparent 73%),
+    linear-gradient(132deg, #354c41, #182a23 71%, #101e19);
+  color: #f6eedd;
+  box-shadow: inset 0 0 0 1px #93a3917d, inset 0 3px 0 #deebce40,
+    inset 0 -5px 0 #081b15c2, 3px 8px 0 #0e2118, 0 28px 40px #06100ada;
+}
+
+#stage .at-19 .thermal-head .kicker { color: #c9e9cb; }
+#stage .at-19 .thermal-head p:last-child { color: #f1eee0; }
+
+#stage .at-19 .thermal-instrument .thermal-chart {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  margin-block: clamp(22px, 4vh, 38px) 12px;
+  padding-inline-start: clamp(4px, 1vw, 19px);
+}
+
+.thermal-samples {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 1.5vw, 24px);
+  margin-inline-end: var(--calibration-gutter);
+}
+
+.thermal-sample {
+  --fluid-color: #89dbaa;
+  --fluid-shadow: #2f7d62;
+  --fluid-bright: #c6f9c8;
+  --fluid-delay: 0ms;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.thermal-sample[data-fluid="back"], .thermal-sample[data-fluid="combined"] {
+  --fluid-color: #e6ac73;
+  --fluid-shadow: #95522e;
+  --fluid-bright: #ffe1a5;
+  --fluid-delay: 120ms;
+}
+.thermal-sample[data-fluid="combined"] { --fluid-delay: 200ms; }
+
+.thermal-vial {
+  display: block;
+  position: relative;
+  width: min(65%, 83px);
+  min-width: 26px;
+  height: var(--vessel-depth);
+  color: var(--fluid-color);
+  border-radius: 13px;
+  background: linear-gradient(90deg, #b7d2bf35, #b9d1be66 7%, #78938536 17%,
+    #1e3e3155 51%, #62837042 83%, #cdf0d36b 96%, #91b9a674);
+  box-shadow: inset 1px 0 2px #e7f6d89c, inset -1px 0 2px #b4dbc47e,
+    6px 4px 11px #081411a8;
+}
+
+.thermal-vial::before, .thermal-vial::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-inline: -6px;
+  height: 13px;
+  border-radius: 3px 3px 5px 5px;
+  background:
+    linear-gradient(180deg, #e1ce9d8c 0%, transparent 28%, #180f0a88 91%),
+    repeating-linear-gradient(90deg, #9e7d53 0 2px, #c8ad7b 2px 3px, #66503c 3px 5px);
+  box-shadow: inset 0 1px #f0d4a280, 0 4px 4px #101f1766;
+}
+.thermal-vial::before { top: -11px; }
+.thermal-vial::after { bottom: -11px; }
+
+.thermal-sight {
+  display: block;
+  position: absolute;
+  inset: 0 5px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 calc(10% - 1px), #dfebc45e calc(10% - 1px) 10%) left / 19% 100% no-repeat,
+    linear-gradient(90deg, #16372aa8, #1533292e 52%, #223d30a6);
+}
+
+.thermal-sight::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 1px 7% 0 9%;
+  border-left: 1px solid #d6f4d969;
+  border-right: 1px solid #d6f4d944;
+  background: linear-gradient(90deg, #dcf8df22, transparent 16% 88%, #d9f7dd22);
+  pointer-events: none;
+}
+
+.thermal-fluid {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--charge);
+  border-radius: 50% 50% 4px 4px / 3px 3px 4px 4px;
+  background:
+    linear-gradient(90deg, #17332966, transparent 23%, #fffcdb20 58%, #132e222e),
+    linear-gradient(0deg, var(--fluid-shadow), var(--fluid-color));
+  box-shadow: 0 0 14px var(--fluid-color), inset 0 1px 1px var(--fluid-bright);
+}
+
+.thermal-sample[data-fluid="combined"] .thermal-fluid {
+  background:
+    linear-gradient(90deg, #17332966, transparent 23%, #fffcdb20 58%, #132e222e),
+    linear-gradient(0deg, #357d61, #7aa787 var(--shoulder-share), #b98658 var(--shoulder-share), var(--fluid-color));
+}
+
+.thermal-fluid::before, .thermal-fluid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.thermal-fluid::before {
+  background:
+    radial-gradient(circle at 21% 31%, #feffdc73 0 1px, transparent 1.6px) 0 0 / 19px 43px,
+    radial-gradient(circle at 61% 66%, #fff7c354 0 1px, transparent 1.6px) 0 0 / 23px 71px,
+    radial-gradient(circle at 43% 81%, #fffcda5e 0 1px, transparent 1.6px) 0 0 / 29px 61px;
+}
+.thermal-fluid::after {
+  inset: 0 3% auto;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fluid-bright);
+  box-shadow: 0 0 9px var(--fluid-color);
+}
+
+.thermal-reading {
+  display: grid;
+  justify-items: center;
+  gap: .08em;
+  text-align: center;
+  font-size: clamp(.88rem, 1.3vw, 1.16rem);
+}
+.thermal-reading span {
+  color: var(--fluid-bright);
+  font: 400 clamp(1.27rem, 2.5vw, 2.45rem)/1 var(--serif, Georgia, serif);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.thermal-calibration {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: var(--vessel-depth);
+  pointer-events: none;
+}
+.thermal-limiter {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: var(--tank-reference);
+  inset-inline: 0;
+  translate: 0 -50%;
+  gap: 8px;
+}
+.thermal-limiter::before {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #fbda9d 0 7px, #664a2d 7px 13px);
+  box-shadow: 0 1px 4px #38200ff7;
+}
+.thermal-limiter strong {
+  width: calc(var(--calibration-gutter) - 8px);
+  color: #ffde9d;
+  font-size: clamp(.88rem, 1.4vw, 1.16rem);
+  text-shadow: 0 2px 5px #091e14;
+}
+
+#stage .at-19 .thermal-foot p { margin-top: 0; color: #dbe2cd; }
+
+#stage .at-19 .routing-note {
+  margin-bottom: clamp(14px, 2.4vh, 29px);
+  padding: 12px 0 13px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  text-shadow: 0 2px 9px #071e14, 0 0 27px #0c2018;
+}
+#stage .at-19 .routing-note > p:first-child { color: #c5f6cd; }
+#stage .at-19 .routing-note > p:nth-child(2) { color: #ffca9a; }
+#stage .at-19 .routing-note .nurse-note { border: 0; padding: 0; color: #f1eedc; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .thermal-fluid { animation: clinic-charge 820ms cubic-bezier(.28,.68,.33,1) var(--fluid-delay) both; }
+  .thermal-fluid::before { animation: clinic-circulation 3200ms linear infinite; }
+}
+
+@media (min-width: 1000px) {
+  #stage .at-19 .thermal-instrument { --calibration-gutter: clamp(165px,14vw,210px); }
+  .thermal-limiter strong { white-space: nowrap; }
+}
+
+@keyframes clinic-charge {
+  from { height: 0%; }
+  to { height: var(--charge); }
+}
+@keyframes clinic-circulation {
+  to { background-position: 0 -43px, 0 -71px, 0 -61px; }
+}
+
+@media (max-width: 760px) {
+  #stage .at-19 .thermal-layout { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  #stage .at-19 .thermal-instrument { --vessel-depth: clamp(125px, 27vh, 210px); --calibration-gutter: 78px; }
+  #stage .at-19 .thermal-samples { gap: 6px; }
+  #stage .at-19 .routing-note { margin: 0; padding: 0; }
+}

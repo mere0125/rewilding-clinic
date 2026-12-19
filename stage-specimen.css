@@ -1,0 +1,150 @@
+/* Clinical hardware from the treatment order and the dry-line sample at scale. */
+.slide.at-16 {
+  background: radial-gradient(ellipse at 17% 19%, #4a5344, #293c31 53%, #17251e 94%);
+}
+
+.slide.at-16 .case-order {
+  padding: 7px;
+  border: 1px solid #899281;
+  background: linear-gradient(110deg, #536456, #b2bba5 55%, #55695a);
+  box-shadow: 0 4px #12211a, 9px 22px 52px #0b160fbf;
+}
+
+.slide.at-16 .case-order-paper {
+  padding-block: clamp(18px, 3.35vh, 35px);
+  background:
+    repeating-linear-gradient(98deg, #383f2506 0 1px, transparent 1px 5px),
+    linear-gradient(124deg, #f9f3e2, #eae9d9);
+}
+
+.slide.at-16 .order-normal {
+  margin-top: clamp(11px, 2.2vh, 23px);
+  padding-top: clamp(11px, 1.85vh, 19px);
+}
+
+.slide.at-16 .order-exchange {
+  grid-template-columns: minmax(5rem, .85fr) minmax(3.3rem, 1.45fr) minmax(5rem, .85fr);
+  grid-template-rows: minmax(64px, 15vh) auto;
+  align-items: center;
+  gap: 0;
+  margin-block: .55rem .6rem;
+  padding: .6rem .65rem .55rem;
+  border: 1px solid #668374;
+  color: #f5f1db;
+  background:
+    repeating-linear-gradient(0deg, #9bb99d14 0 1px, transparent 1px 17px),
+    repeating-linear-gradient(90deg, #9bb99d14 0 1px, transparent 1px 17px),
+    radial-gradient(ellipse at 24% 18%, #405649, #1e372c 75%);
+  box-shadow: inset 0 0 0 3px #aaba9c29, inset 0 0 22px #0d211d66;
+}
+
+.slide.at-16 :is(.order-patient,.order-tank) {
+  width: 100%;
+  height: 100%;
+  align-self: center;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  clip-path: none;
+  filter: none;
+  box-shadow: none;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.slide.at-16 .order-patient {
+  background-image: url("./assets/specimen-fabric.webp");
+  background-size: contain;
+}
+
+.slide.at-16 .order-tank {
+  background-image: url("./assets/specimen-vessel.webp");
+  background-size: 100% auto;
+  transform: none;
+}
+
+.slide.at-16 .order-tank::before,
+.slide.at-16 .order-tank > span { display: none; }
+
+.slide.at-16 :is(.order-suit-label,.order-tank-label) {
+  margin-top: .42rem;
+  color: #f5f1db;
+  font-weight: 550;
+}
+
+.slide.at-16 .order-tubes {
+  gap: clamp(.55rem, 1.4vh, .8rem);
+  padding: 0;
+  margin: 0;
+}
+
+.slide.at-16 .order-tubes span {
+  height: 7px;
+  background:
+    linear-gradient(180deg, #132b21 0%, #ffffff89 22%, transparent 45%, #12201699 88%),
+    var(--case-shoulder);
+  box-shadow: 1px 3px 4px #0f201998;
+}
+
+.slide.at-16 .order-tubes span:last-child {
+  background:
+    linear-gradient(180deg, #462717 0%, #fff6d879 22%, transparent 45%, #251e1499 88%),
+    var(--case-back);
+}
+
+.slide.at-16 .order-tubes span::before {
+  content: "";
+  position: absolute;
+  left: 22%;
+  top: 50%;
+  translate: 0 -50%;
+  width: 15%;
+  height: clamp(11px, 2vh, 16px);
+  border: 1px solid #667467;
+  border-radius: 2px;
+  background:
+    linear-gradient(0deg, #152b2366, #ffffd842 72%, #2232216b),
+    repeating-linear-gradient(90deg, #708275 0 2px, #bdc3aa 2px 3px, #465b4b 3px 5px);
+  box-shadow: 0 3px 2px #0f201998;
+}
+.slide.at-16 .order-tubes span:last-child::before { border-color: #8d6245; }
+.slide.at-16 .order-tubes span::after { top: -2px; right: 5%; }
+.slide.at-16 .order-release { background: linear-gradient(110deg,#c0d1bd,#e0e5ce); }
+
+.slide.at-25 {
+  background:
+    radial-gradient(ellipse at 29% 33%, #536254, transparent 68%),
+    linear-gradient(118deg, #283a30, #13251c 78%);
+}
+
+.slide.at-25 .case-worktable {
+  grid-template-columns: minmax(0, 1.27fr) minmax(0, .93fr);
+  gap: clamp(23px, 3.6vw, 61px);
+}
+
+.slide.at-25 .worktable-test > .label {
+  padding: .42rem 1rem .32rem;
+  color: #e5eacf;
+  background: #263d2d;
+  border: 1px solid #9bab8f;
+  border-bottom: none;
+}
+
+.slide.at-25 .suit-sample {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1440 / 920;
+  border: 1px solid #a4ae94;
+  background: #2d3b32 url("./assets/specimen-garment.webp") center / contain no-repeat;
+  box-shadow: 0 0 0 4px #526051, 2px 7px 0 #14261e, 7px 21px 36px #0d1a12bd;
+}
+
+.slide.at-25 .suit-sample > * { display: none; }
+.slide.at-25 .worktable-test .ending-reference { margin-top: clamp(.65rem, 2vh, 1rem); }
+
+@media (max-width: 760px) {
+  .slide.at-25 .case-worktable { grid-template-columns: minmax(0,1fr); }
+  .slide.at-16 .order-exchange {
+    grid-template-columns: minmax(3rem,.85fr) minmax(2.3rem,1.45fr) minmax(3rem,.85fr);
+  }
+}

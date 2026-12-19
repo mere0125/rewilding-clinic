@@ -1,0 +1,83 @@
+/* Shared finishing for the projection view and its presenter controls. */
+:root {
+  --projection-cream: #f7f2e5;
+  --projection-ink: #172a23;
+  --projection-sage: #d5dfca;
+  --projection-rail: #426455;
+}
+
+.experience,
+.viewing-chamber .stage {
+  background-color: #162722;
+}
+
+.stage > .slide {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.stage .leaf-heading h1 {
+  font-kerning: normal;
+}
+
+.stage .label,
+.stage .caption-group {
+  text-wrap: pretty;
+}
+
+.stage .photograph {
+  overflow: hidden;
+}
+
+.stage .photograph img {
+  image-rendering: auto;
+}
+
+.stage .date,
+.stage .receipt-days,
+.stage .receipt-clock,
+.stage .thermal-chart {
+  font-variant-numeric: tabular-nums;
+}
+
+.operator-desk {
+  border: 1px solid #71897b;
+  border-bottom: 0;
+  background: #162b25;
+  box-shadow: 0 0 20px #0c171448;
+}
+
+#index-dialog {
+  color: var(--projection-ink);
+  background: var(--projection-cream);
+  border: 1px solid #a1aa92;
+}
+
+#index-dialog .index-head {
+  padding-bottom: .85em;
+  border-bottom: 1px solid #afbaa6;
+}
+
+#index-list h3 {
+  color: #3a5a4b;
+  font-style: normal;
+}
+
+#index-list button {
+  min-height: 1.75rem;
+  border-radius: 0;
+}
+
+#index-list button[aria-current] {
+  background: var(--projection-sage);
+  box-shadow: inset 2px 0 var(--projection-rail);
+  padding-inline-start: .42em;
+}
+
+.stage > .entering[data-arrival="cut"] {
+  animation-duration: .19s;
+}
+
+@media (min-width: 850px) and (max-height: 680px) {
+  :root { --margin: clamp(32px,4.1vw,66px); }
+}

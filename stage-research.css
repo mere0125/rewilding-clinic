@@ -1,0 +1,300 @@
+/* The ward's material register. The same jade, raw copper and enamel repeat from
+   the department diagram to the bedside test. All labels come from the slides. */
+@media (min-width: 761px) {
+  #stage .slide:is(.at-06,.at-11,.at-12,.at-13,.at-14,.at-19,.at-20) {
+    --research-title: clamp(2.3rem, min(5vw, 9.4vh), 5.8rem);
+    --page-material: #dde0d1;
+    --research-ink: #21352e;
+    --dark-metal: #102820;
+    --service-jade: #88b59a;
+    --service-copper: #d79a67;
+    --service-air: #a3caca;
+    padding: clamp(24px, 5.2vh, 70px) clamp(26px, 4.5vw, 88px);
+    gap: clamp(16px, 3.3vh, 38px);
+  }
+
+  #stage .slide:is(.at-06,.at-11,.at-12,.at-13,.at-14,.at-19,.at-20) .leaf-heading h1 {
+    font-size: var(--research-title);
+  }
+
+  /* A single care-plan manifold, with image bays at the ends of its branches. */
+  #stage .slide.at-06 {
+    background:
+      linear-gradient(166deg, #17382c90, transparent 49%),
+      repeating-linear-gradient(90deg, #acc0a713 0 1px, transparent 1px 89px),
+      #101f1a;
+  }
+
+  .at-06 .system-plate {
+    --flow-gap: clamp(24px, 4.2vw, 76px);
+    grid-template-columns: minmax(140px, .83fr) minmax(0, 3fr) minmax(100px, .57fr);
+  }
+
+  .at-06 .system-in,
+  .at-06 .system-out {
+    padding: clamp(14px, 1.7vw, 25px);
+    background: linear-gradient(145deg, #456358, #19372d 28%, #102920);
+    box-shadow: inset 0 3px #abbdaa, inset 0 0 0 1px #a1b3a4, 3px 5px #030b08, 0 14px 42px #0007;
+  }
+
+  .at-06 .system-out { background: linear-gradient(140deg,#6d573d,#3d3023 27%,#271f18); }
+
+  .at-06 .system-branches {
+    grid-template-rows: repeat(3, minmax(93px, min(14.3vh, 140px)));
+    gap: 6px;
+    padding: 5px;
+    background: linear-gradient(130deg,#9eae96,#536f60 28%,#253b30 79%,#a4ae91);
+    box-shadow: -1px 1px #b4c1ad, 4px 5px #091510, 0 14px 50px #0007;
+  }
+
+  #stage .at-06 .system-branches::before,
+  #stage .at-06 .system-branches::after {
+    --manifold: #9fc9ac;
+    background:
+      linear-gradient(var(--manifold),var(--manifold)) center / 100% 4px no-repeat,
+      linear-gradient(var(--manifold),var(--manifold)) center / 4px 66% no-repeat,
+      linear-gradient(var(--manifold),var(--manifold)) right 17% / 50% 4px no-repeat,
+      linear-gradient(var(--manifold),var(--manifold)) right 83% / 50% 4px no-repeat;
+    filter: drop-shadow(0 2px 0 #071710);
+  }
+  #stage .at-06 .system-branches::after { --manifold: #ca9668; }
+
+  .at-06 .system-room {
+    grid-template-columns: minmax(126px, 30%) minmax(0, 1fr);
+    background: #dbe8d4;
+    box-shadow: 0 0 0 1px #13271e;
+  }
+  .at-06 .system-room:nth-child(2) { background: #e5d8bb; }
+  .at-06 .system-room:nth-child(3) { background: #d1e2da; }
+  .at-06 .system-room img { object-fit: cover; }
+  .at-06 .system-room .caption-group {
+    padding: .45rem 1rem;
+    background: transparent;
+  }
+  .at-06 .system-room .label {
+    font-size: clamp(1.13rem, 1.75vw, 1.9rem);
+    line-height: 1;
+  }
+  .at-06 .system-caption { margin-top: .85rem; }
+
+  /* Three glazed apertures with a continuous sill, sized around original photos. */
+  #stage .slide.at-11 {
+    background: linear-gradient(109deg, #2e493d, #121e18 42%, #203c35 100%);
+  }
+  .at-11 .partner-spread {
+    grid-template-columns: 1.08fr .86fr 1.08fr;
+    align-items: stretch;
+    gap: 3px;
+    padding: 7px;
+    background: linear-gradient(135deg,#c3c6a8,#5b7968 28%,#9eb39d 68%,#364e43);
+    box-shadow: 3px 7px 0 #10211b, 0 22px 54px #0009;
+  }
+  .at-11 .partner-spread > div {
+    background: #152820;
+    min-width: 0;
+  }
+  .at-11 .partner-spread > div:nth-child(2) { background: #352c1d; }
+  .at-11 .partner-spread > div:nth-child(3) { background: #1c3331; }
+  .at-11 .partner-spread .photograph {
+    height: min(45vh, 530px);
+    background: inherit;
+    outline: 0;
+  }
+  .at-11 .partner-spread img {
+    object-fit: contain;
+    filter: contrast(1.08) brightness(1.08);
+  }
+  .at-11 .partner-spread .caption-group {
+    margin: 0;
+    padding: .62rem .95rem .78rem;
+    border-top: 1px solid #aec3ad66;
+  }
+  .at-11 .partner-spread > div:nth-child(2) .label { color: #f3d1aa; }
+  .at-11 .partner-spread > div:nth-child(3) .label { color: #c3e1db; }
+
+  /* Cooling bay as one large specimen view on a raised metal lip. */
+  #stage .slide.at-12 {
+    grid-template-columns: minmax(230px, .68fr) minmax(0, 1.9fr);
+    background: linear-gradient(90deg,#102920 1%,#1c392f 36%,#122b24 36.1%,#0d1a16);
+  }
+  .at-12 .care-print {
+    z-index: 0;
+    height: min(65vh, 670px);
+    outline: none;
+    padding: 7px;
+    background: linear-gradient(155deg,#a5b5a1,#486254 26%,#77937f 76%,#2b4639);
+    box-shadow: 0 3px 0 #071511, 0 18px 53px #08140fc9;
+  }
+  .at-12 .care-print img {
+    object-fit: contain;
+    background: #15231d;
+    filter: brightness(1.10) contrast(1.05);
+  }
+  .at-12 .side-notes { text-shadow: none; }
+  .at-12 .side-notes .caption-group:nth-child(2) .label { color: #a8d3aa; }
+
+  /* Fermentation and air service receive distinct, tactile viewing surfaces. */
+  #stage .slide.at-13 {
+    background:
+      linear-gradient(173deg,#63472d55,transparent 42%),
+      repeating-linear-gradient(90deg,#c49f6b15 0 1px, transparent 1px 118px),
+      #2f271b;
+  }
+  .at-13 .kitchen-spread {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(148px,.62fr);
+    align-items: start;
+    gap: clamp(12px, 2.05vw, 30px);
+  }
+  .at-13 .kitchen-spread .photograph {
+    height: min(45vh, 510px);
+    padding: 5px;
+    background: linear-gradient(130deg,#ad875b,#725639 33%,#c7ad7d);
+    outline: none;
+    box-shadow: 3px 5px 0 #23180f,0 14px 32px #140e0999;
+  }
+  .at-13 .kitchen-spread img {
+    object-fit: contain;
+    background: #2a2015;
+    filter: contrast(1.05) brightness(1.08);
+  }
+  .at-13 .kitchen-spread > div > .label { margin-top: .75rem; }
+  .at-13 .kitchen-spread > div > .caption-group { margin-top: .75rem; }
+  .at-13 .kitchen-spread aside {
+    align-self: center;
+    order: -1;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .at-13 .kitchen-spread {
+    grid-template-columns: minmax(148px,.62fr) repeat(2,minmax(0,1fr));
+  }
+
+  #stage .slide.at-14 {
+    grid-template-columns: minmax(212px,.68fr) minmax(0,1.85fr);
+    background:
+      linear-gradient(146deg,#e8e8d2ba,transparent 61%),
+      repeating-linear-gradient(0deg,#52786818 0 1px, transparent 1px 42px),
+      #d4e1d6;
+  }
+  .at-14 .section-plates {
+    grid-template-rows: min(31vh, 340px) min(39vh, 430px);
+    gap: 8px;
+    padding: 7px;
+    background: linear-gradient(152deg,#94ad9a,#405d55 39%,#78998a 86%,#bfcdac);
+    box-shadow: 3px 6px #44615855,0 20px 42px #26433860;
+  }
+  .at-14 .section-plates .photograph { background: #263830; }
+  .at-14 .section-plates .section-print { background: #e9ede1; }
+  .at-14 .section-plates .section-print img { border: 5px solid #e9ede1; }
+  .at-14 .side-notes .label { color: #3b6260; }
+
+  /* Data and causal test shown as a photographed apparatus and its two records. */
+  #stage .slide.at-19 {
+    background: #152d25;
+  }
+  .at-19 .thermal-room {
+    inset: 0 0 0 38%;
+    opacity: .92;
+  }
+  .at-19 .thermal-room img { object-position: 63% 51%; }
+  #stage .at-19::after {
+    background:
+      linear-gradient(90deg,#132a23 29%,#132a23d1 47%,#132a2340 100%),
+      linear-gradient(0deg,#0b251a85,transparent 72%);
+  }
+  .at-19 .thermal-layout {
+    grid-template-columns: minmax(0,1.85fr) minmax(170px,.70fr);
+  }
+  .at-19 .thermal-plate {
+    padding: clamp(19px, 2.3vw, 34px);
+    background: linear-gradient(155deg,#f5f0de,#dce7d3);
+    color: #1d352b;
+    outline: 1px solid #bacbb6;
+    border: 6px solid #738e7b;
+    box-shadow: inset 0 0 0 1px #faf4dc, 3px 6px #17352b, 0 18px 49px #0e2018bd;
+  }
+  .at-19 .thermal-chart { margin-block: clamp(16px, 3.1vh, 35px); }
+  .at-19 .thermal-row {
+    grid-template-columns: clamp(84px,9vw,135px) minmax(0,1fr) 3.5rem;
+  }
+  .at-19 .bar-track {
+    background:
+      repeating-linear-gradient(to right,#839b884f 0 1px,transparent 1px 20%),
+      #d3ddcc;
+    box-shadow: inset 0 1px 2px #778d7981;
+  }
+  .at-19 .bar-track::after { background: #6f4b2a; box-shadow: 0 0 1px #f5e3bf; }
+  .at-19 .bar.fits { background: linear-gradient(#73a988,#3e7259 85%); }
+  .at-19 .bar.over { background: linear-gradient(#cc966d,#965730 85%); }
+  .at-19 .routing-note {
+    isolation: isolate;
+    padding: 1.02rem;
+    background: #10241fe0;
+    border: 1px solid #99a9919e;
+    box-shadow: 3px 6px #0e211a,0 12px 37px #11241dbb;
+  }
+  .at-19 .routing-note > p:first-child { color: #c5e5ca; }
+  .at-19 .routing-note > p:nth-child(2) { color: #ffc99a; }
+  .at-19 .routing-note .nurse-note {
+    border-top: 1px solid #aec2a878;
+    padding-top: .7rem;
+  }
+
+  #stage .slide.at-20 {
+    background:
+      radial-gradient(ellipse at 42% 18%,#496452 0,#20382e 50%,#0b1c17 100%);
+  }
+  .at-20 .handover-spread {
+    grid-template-columns: minmax(0,1fr) minmax(145px,19%);
+    grid-template-rows: 1fr 1fr;
+    align-items: stretch;
+  }
+  .at-20 .handover-close { align-self: center; }
+  .at-20 .thermal-exposure {
+    padding: 6px;
+    background: linear-gradient(126deg,#a0b29b,#5e7768 34%,#374e42 80%,#a0b198);
+    box-shadow: 3px 6px #0e1e17,0 18px 41px #0c1a166e;
+  }
+  .at-20 .thermal-exposure img {
+    object-fit: contain;
+    background: #15241e;
+  }
+  .at-20 .thermal-exposure .exposure-second { inset: 6px; width: auto; height: auto; }
+  .at-20 :is(.before-record,.after-record) .photograph {
+    min-height: 0;
+    height: min(19vh, 188px);
+    padding: 4px;
+    background: #e2dfcf;
+    outline: 0;
+    box-shadow: 3px 5px #13291f,0 11px 24px #101b167a;
+  }
+  .at-20 .thermal-change {
+    padding: .65rem .78rem;
+    background: #1a392f;
+    box-shadow: inset 0 0 0 1px #90a6927d;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 640px) {
+  #stage .slide:is(.at-06,.at-11,.at-12,.at-13,.at-14,.at-19,.at-20) {
+    gap: 12px;
+    padding-block: 19px;
+  }
+  .at-06 .system-branches { grid-template-rows: repeat(3, minmax(75px, 13.8vh)); }
+  .at-19 .thermal-chart { gap: .64rem; }
+}
+
+/* Register the long-exposure paths to the original bedside plate. Both traces
+   stay on the actual hoses, and gaps correspond to the enclosed switchbox. */
+@media (min-width: 761px) {
+  .at-12 .care-print::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    background: url('./assets/research-route-exposure.png') center / contain no-repeat;
+    pointer-events: none;
+  }
+  .at-06 .system-room:nth-child(1) .caption-group { border-left: 5px solid #619e7b; }
+  .at-06 .system-room:nth-child(2) .caption-group { border-left: 5px solid #b58151; }
+  .at-06 .system-room:nth-child(3) .caption-group { border-left: 5px solid #5a9694; }
+}

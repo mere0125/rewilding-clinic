@@ -1,0 +1,291 @@
+.slide.folio-diary {
+  --leaf: #eae2ce;
+  --diary-ink: #243c34;
+  --room-light: #be7d4b;
+  --room-position: 43% 55%;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(min-content, 1fr) / minmax(0, 1fr);
+  padding: clamp(30px, 6vh, 62px) clamp(25px, 7vw, 110px);
+  background: #171b17;
+  overflow: clip;
+}
+
+.slide.folio-diary.at-15 {
+  --leaf: #e4e7d9;
+  --room-light: #6e988b;
+  --room-position: 56% 53%;
+}
+
+.slide.folio-diary.at-21 {
+  --leaf: #ebe8db;
+  --room-light: #a4a789;
+  --room-position: 21% 47%;
+}
+
+.slide.folio-diary.at-22 {
+  --leaf: #e6dbc4;
+  --room-light: #b48451;
+  --room-position: 68% 56%;
+}
+
+.diary-room,
+.diary-room .photograph,
+.diary-room img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.diary-room {
+  z-index: -2;
+  overflow: hidden;
+}
+
+.diary-room img {
+  object-fit: cover;
+  object-position: var(--room-position);
+  filter: brightness(.72) saturate(.70) blur(2px);
+  scale: 1.015;
+}
+
+.at-21 .diary-room img {
+  scale: 1.38;
+  transform-origin: 23% 29%;
+}
+
+.diary-room::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(108deg, #12181432 1%, #151b1690 67%, #0a100bc9),
+    linear-gradient(0deg, #0a1109df, transparent 75%);
+}
+
+.diary-volume {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, .63fr) minmax(0, 1.37fr);
+  align-items: stretch;
+  width: min(100%, 1120px);
+  margin: clamp(12px, 5vh, 55px) 0 0;
+  color: var(--diary-ink);
+  transform: rotate(-1.2deg);
+  transform-origin: 40% 55%;
+  box-shadow: 3px 18px 34px #080d09b8, 16px 32px 64px #09100c72;
+  background: #4b5344;
+}
+
+.diary-volume::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3px -5px -8px -5px;
+  border-radius: 2px 3px 6px 6px;
+  background: linear-gradient(90deg,#575848,#343c31 31%,#22291f 32%,#4a5749 35%,#354235);
+  box-shadow: 0 2px 0 1px #191e18;
+}
+
+.diary-volume::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(122deg, transparent 28%, var(--room-light) 62%, transparent 84%);
+  mix-blend-mode: multiply;
+  opacity: .19;
+}
+
+.diary-facing-leaf,
+.diary-writing {
+  min-width: 0;
+  margin: 0;
+  position: relative;
+  background-color: var(--leaf);
+  color: inherit;
+}
+
+.diary-facing-leaf {
+  display: grid;
+  align-content: end;
+  padding: clamp(33px, 5.5vh, 69px) clamp(21px, 3.5vw, 54px) clamp(40px, 7.8vh, 92px);
+  border-radius: 3px 1px 4px 6px;
+  background-image:
+    linear-gradient(90deg, #69513e16, transparent 5%, transparent 82%, #6156421e 94%, #352d1b56 100%),
+    linear-gradient(153deg, #fffdf76b, transparent 57%);
+  box-shadow: 0 3px 0 #c7bb9e, 0 4px 0 #857759;
+}
+
+.diary-writing {
+  padding: clamp(33px, 7.1vh, 90px) clamp(31px, 4vw, 72px) clamp(36px, 7.7vh, 96px) clamp(32px, 4.7vw, 80px);
+  border-radius: 1px 4px 7px 3px;
+  background-image:
+    linear-gradient(90deg, #4b3f2a65, #4b3f2a25 2%, transparent 8%, transparent 95%, #65564020),
+    linear-gradient(128deg, #fffef576, transparent 63%);
+  box-shadow: 0 3px 0 #c7bb9e, 0 4px 0 #857759, 0 6px 0 #b9ac8c;
+  font: 400 clamp(1.9rem, 3.1vw, 3.3rem)/.91 var(--pen);
+  letter-spacing: -.012em;
+  hanging-punctuation: first last;
+}
+
+.diary-writing p + p {
+  margin-top: .66em;
+}
+
+.diary-facing-leaf .kicker {
+  margin: 0 0 .72em;
+  color: #4b6255;
+  font: 400 clamp(1.45rem, 2.6vw, 2.4rem)/.96 var(--pen);
+}
+
+.diary-facing-leaf .leaf-heading h1 {
+  max-width: 11ch;
+  color: inherit;
+  font: 400 clamp(2.7rem, 5.7vw, 6rem)/.79 var(--pen);
+  letter-spacing: -.025em;
+  text-wrap: initial;
+}
+
+.diary-facing-leaf .diary-date {
+  margin: .8em 0 0;
+  color: #3e594c;
+  font: 400 clamp(1.4rem, 2.3vw, 2.2rem)/.91 var(--pen);
+}
+
+@media (max-height: 730px) and (min-width: 731px) {
+  .slide.folio-diary { padding-block: clamp(20px, 3.7vh, 50px); }
+  .diary-volume { margin-block-start: 0; }
+  .diary-writing { padding-block: clamp(26px, 5.5vh, 50px); font-size: clamp(1.85rem, 2.85vw, 2.65rem); }
+}
+
+@media (max-width: 730px) {
+  .slide.folio-diary { place-items: center; padding: clamp(21px, 4vh, 36px) clamp(18px, 6vw, 43px); }
+  .diary-volume { display: block; margin: 0; transform: rotate(-.7deg); }
+  .diary-facing-leaf { border-radius: 3px 4px 0 0; padding: 23px 29px 12px; }
+  .diary-facing-leaf .leaf-heading h1 { max-width: none; font-size: clamp(2.5rem, 9vw, 3.45rem); }
+  .diary-facing-leaf .kicker { margin-bottom: .35em; }
+  .diary-facing-leaf .diary-date { margin-top: .45em; }
+  .diary-writing {
+    border-radius: 0 0 6px 6px;
+    padding: 12px 29px 26px;
+    font-size: clamp(1.72rem, 6.75vw, 2.45rem);
+    line-height: .96;
+    background-image: linear-gradient(90deg, #69513e16, transparent 5%, transparent 92%, #6156421e);
+  }
+}
+
+.diary-desk-surface {
+  position: absolute;
+  z-index: -1;
+  inset: 12% -9% -17%;
+  background:
+    linear-gradient(111deg, #392d20a8 6%,#543c2326 48%,#42362e27 65%,#271c16b3),
+    url("./assets/lin-desktop-oak.jpg") center 43% / cover;
+  transform: perspective(1100px) rotateX(16deg) rotateZ(-1.4deg);
+  box-shadow: inset 0 2px #f1d9ae63, 0 -9px 40px #100f0cb2;
+}
+
+.at-15 .diary-desk-surface {
+  background:
+    linear-gradient(119deg,#26362da1,#9fa58b24 58%,#1928229e),
+    repeating-linear-gradient(0deg,#b0ac8b 0 1px,#aaa688 2px 3px);
+  box-shadow: inset 0 2px #e7e4cc86, 0 -9px 40px #0a1613ca;
+}
+
+.at-21 .diary-desk-surface {
+  background:
+    linear-gradient(116deg,#27342c9f,#c3c8ad71 52%,#243631b5),
+    repeating-linear-gradient(90deg,#929b85 0 2px,#8d9881 3px 4px);
+  box-shadow: inset 0 2px #dfe4d18f, 0 -9px 40px #0b1614b9;
+}
+
+.at-22 .diary-desk-surface {
+  background:
+    linear-gradient(117deg,#55382499,#ad71395c 43%,#3322198c),
+    url("./assets/lin-desktop-oak.jpg") center 57% / cover;
+}
+
+.desk-spread.diary-volume {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  width: min(100%,970px);
+  transform: rotate(-1.25deg);
+}
+
+.desk-spread .diary-facing-leaf {
+  align-content: start;
+  padding: clamp(23px,4.4vh,60px) clamp(23px,4vw,63px);
+}
+
+.desk-spread .diary-facing-leaf .leaf-heading h1 {
+  max-width: 13ch;
+  font-size: clamp(2.4rem,4.3vw,4.8rem);
+  line-height: .87;
+}
+
+.desk-spread .diary-ink,
+.desk-spread .diary-writing {
+  font: 400 clamp(1.65rem,3.0vw,3rem)/1.02 var(--pen);
+  letter-spacing: -.006em;
+}
+
+.desk-spread .diary-ink { margin-top: .77em; }
+.desk-spread .diary-writing { padding: clamp(40px,8.5vh,105px) clamp(31px,4.9vw,74px); }
+
+.slide.folio-diary.at-08.desk-projected {
+  display: block;
+  padding: 0;
+  overflow: clip;
+}
+
+.at-08.desk-projected .diary-desk-surface { display: none; }
+.at-08:not(.desk-projected) .visit-canvas { visibility: hidden; }
+.at-08.desk-projected .diary-room::after {
+  background: radial-gradient(ellipse at 42% 38%,transparent 50%,#23180f49 100%);
+}
+
+.at-08.desk-projected .desk-spread {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1100px;
+  height: 660px;
+  margin: 0;
+  transform: var(--desk-projection);
+  transform-origin: 0 0;
+  background: transparent;
+  box-shadow: none;
+  color: #182c24;
+}
+
+.at-08.desk-projected.visit-travel .desk-spread { opacity: var(--record-reveal,0); }
+.at-08.desk-projected .desk-spread::before,
+.at-08.desk-projected .desk-spread::after { display: none; }
+
+.at-08.desk-projected .desk-spread .diary-facing-leaf,
+.at-08.desk-projected .desk-spread .diary-writing {
+  background: none;
+  box-shadow: none;
+}
+
+.at-08.desk-projected .desk-spread .diary-facing-leaf { padding: 54px 47px 48px 53px; }
+.at-08.desk-projected .desk-spread .diary-writing { padding: 109px 45px 55px 58px; }
+.at-08.desk-projected .desk-spread .kicker { font-size: 34px; margin-bottom: .48em; }
+.at-08.desk-projected .desk-spread .leaf-heading h1 { font-size: 68px; max-width: 13ch; }
+.at-08.desk-projected .desk-spread .diary-date { font-size: 33px; margin-top: .53em; }
+.at-08.desk-projected .desk-spread .diary-ink,
+.at-08.desk-projected .desk-spread .diary-writing { font-size: 45px; }
+
+@media (max-width: 730px) {
+  .desk-spread .diary-facing-leaf,
+  .desk-spread .diary-writing { padding: 21px 27px; }
+  .desk-spread .diary-writing { padding-top: 3px; }
+  .desk-spread .diary-ink,
+  .desk-spread .diary-writing { font-size: clamp(1.65rem,6.6vw,2.4rem); }
+  .desk-spread .diary-facing-leaf .leaf-heading h1 { font-size: clamp(2.2rem,9vw,3.25rem); }
+}

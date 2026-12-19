@@ -1,0 +1,290 @@
+.at-05 .reciprocity-arrows {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 38px);
+  padding: .45rem 0 .43rem .35rem;
+  color: #d2e5ca;
+}
+.reciprocity-arrows span {
+  position: relative;
+  width: .65rem;
+  height: clamp(26px, 5vh, 49px);
+}
+.reciprocity-arrows span::before,
+.reciprocity-arrows span::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.reciprocity-arrows span::before { inset: 0 calc(50% - 1px) .54rem; }
+.reciprocity-arrows span::after {
+  inset: auto 0 0;
+  height: .65rem;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.reciprocity-arrows span:nth-child(2) { transform: rotate(180deg); }
+
+.slide.at-09 {
+  justify-content: center;
+  background: #16251f;
+  color: #f1ecdc;
+}
+.thursday-room, .thursday-room .photograph, .thursday-room::after {
+  position: absolute;
+  inset: 0;
+}
+.thursday-room { z-index: -1; }
+.thursday-room img { object-position: center 54%; filter: saturate(.65); }
+.thursday-room::after {
+  content: "";
+  background: linear-gradient(180deg,#142520ed,#172620d0 46%,#13201aeb);
+}
+.thursday-desk {
+  display: grid;
+  gap: clamp(16px, 3.4vh, 46px);
+  width: min(100%, 1320px);
+  margin-inline: auto;
+}
+.slide.at-09 .thursday-display h1 {
+  max-width: none;
+  font-size: clamp(2.48rem, 4.45vw, 5.25rem);
+  text-wrap: initial;
+}
+.thursday-intro {
+  margin-block-start: .58rem;
+  color: #e0e5d2;
+  font-size: clamp(1rem, 1.52vw, 1.4rem);
+}
+.thursday-register {
+  color: #263931;
+  background: #e9e7db;
+  box-shadow: 0 1rem 3rem #0b151088;
+}
+.thursday-register section {
+  display: grid;
+  grid-template-columns: minmax(0,1.24fr) minmax(0,.72fr) minmax(0,.78fr);
+  align-items: center;
+  gap: clamp(12px,2.5vw,44px);
+  padding: clamp(19px, 2.65vw, 40px) clamp(15px, 3.15vw, 52px);
+}
+.thursday-register section + section {
+  border-top: 1px solid #c6cdc0;
+  background: #f0f0e5;
+}
+.thursday-register .thursday-label {
+  color: #576557;
+  font-size: clamp(.88rem,1.1vw,1.04rem);
+  margin-bottom: .43rem;
+}
+.thursday-register .label { font-size: clamp(1.42rem, 2.38vw, 2.62rem); }
+.thursday-register .date {
+  font: 400 clamp(1.03rem,1.72vw,1.64rem)/1.2 var(--serif);
+  color: #3b5044;
+}
+.thursday-details {
+  display: grid;
+  gap: .22rem;
+  font-size: clamp(.97rem, 1.25vw, 1.2rem);
+}
+.thursday-details strong { font-weight: 650; }
+.thursday-register section:first-child .thursday-details strong { color: #76523c; }
+.thursday-register section:nth-child(2) .thursday-details strong { color: #235a44; }
+.thursday-booked {
+  color: #f3f0dd;
+  background: #315c4b;
+  padding: clamp(13px, 1.95vw, 28px) clamp(15px, 3.15vw, 52px);
+  font: 400 clamp(1.24rem, 2.38vw, 2.3rem)/1.07 var(--serif);
+}
+
+.slide.at-16 {
+  background:
+    radial-gradient(ellipse at 57% 32%, #536459 0, #30473d 42%, #15251f 90%);
+}
+.prescription-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(185px, .47fr);
+  width: min(100%, 1200px);
+  min-width: 0;
+  background: #aebaa5;
+  padding: clamp(4px, .7vw, 11px);
+  box-shadow: 2px 9px 0 #12251b, 12px 31px 45px #0b1716aa;
+}
+.prescription-order {
+  color: #20312b;
+  background: #f2eee0;
+  padding: clamp(20px, 3.7vw, 53px);
+}
+.slide.at-16 .prescription-order h1 {
+  font-size: clamp(2.4rem, 4.85vw, 5.55rem);
+  max-width: 16ch;
+}
+.prescription-routes {
+  display: grid;
+  gap: clamp(16px, 3vh, 36px);
+  margin-top: clamp(25px, 5vh, 58px);
+}
+.prescription-routes section {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(80px,.65fr) minmax(0, 1.6fr);
+  gap: clamp(6px, 1.5vw, 22px);
+  padding-top: clamp(10px, 2.05vh, 24px);
+  border-top: 1px solid #acb7a7;
+}
+.prescription-routes .label { font-size: clamp(1.22rem, 1.95vw, 2.15rem); }
+.prescription-routes p { font-size: clamp(.99rem, 1.57vw, 1.4rem); }
+.prescription-pair {
+  display: grid;
+  grid-template-columns: minmax(0,auto) minmax(12px, 1fr) minmax(0,auto);
+  align-items: center;
+  gap: clamp(4px, .8vw, 12px);
+}
+.prescription-pair span { position: relative; height: 2px; background: #59816a; }
+.prescription-pair span::after {
+  content: "";
+  position: absolute;
+  inset: -.22rem 0;
+  width: .54rem;
+  margin-left: auto;
+  clip-path: polygon(0 0, 0 100%, 100% 50%);
+  background: #59816a;
+}
+.prescription-stub {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #ecf1e0;
+  padding: clamp(14px, 2.5vw, 37px);
+  background:
+    linear-gradient(145deg, #5a8170, #355848 61%, #315144);
+  box-shadow: inset 6px 0 6px #10191126;
+}
+.slide.at-16 .prescription-stub .label {
+  font-size: clamp(2.15rem, 5.4vw, 6.3rem);
+  line-height: .97;
+  max-width: 9ch;
+}
+.prescription-stub p {
+  font-size: clamp(1rem, 1.5vw, 1.43rem);
+  margin-top: .9rem;
+}
+
+.at-17 .garment-spread .blank-frame,
+.at-24 .shot-captions .blank-frame {
+  background: #f9f8f1;
+  border-color: #b5beb0;
+  max-width: 100%;
+  align-self: stretch;
+}
+.at-17 .garment-spread .blank-frame {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  width: 100%;
+  height: min(51vh, 535px);
+  padding: clamp(12px, 2.15vw, 33px);
+  aspect-ratio: auto;
+}
+.at-17 .garment-spread .blank-frame .caption-group { margin: 0; }
+.at-24 .shot-captions .blank-frame.planned-shot {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: 145px;
+  padding: clamp(10px, 1.35vw, 24px);
+}
+.at-24 .planned-shot .label,
+.at-17 .blank-frame .label { margin-top: 0; color: #274533; }
+
+.slide.at-25 {
+  background: radial-gradient(ellipse at 65% 50%, #32453b, transparent 70%), #192822;
+}
+.ending-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(17px, 4.45vw, 70px);
+  width: min(100%, 1420px);
+  margin-inline: auto;
+}
+.ending-brief, .ending-bench { min-width: 0; }
+.ending-plans {
+  display: grid;
+  gap: clamp(12px, 2.1vh, 29px);
+  margin-top: clamp(18px, 4.3vh, 52px);
+}
+.ending-plans .caption-group { margin-top: 0; }
+.ending-plans .label { color: #c8dec7; }
+.ending-fitting-study {
+  color: #e4e8d9;
+  background: #20392f;
+  padding: clamp(17px, 3.3vw, 48px);
+  border: 1px solid #61816f;
+  box-shadow: 0 10px 36px #10221a60;
+}
+.ending-fitting-study .label { color: #cbdeca; }
+.ending-tubing {
+  position: relative;
+  height: clamp(64px, 13vh, 134px);
+  margin-block: clamp(10px, 2vh, 24px);
+}
+.ending-shoulder-line {
+  position: absolute;
+  inset: 7% 10% 47% 4%;
+  border: solid #8dccba;
+  border-width: 0 3px 3px;
+  border-radius: 0 0 1.7rem 1.7rem;
+}
+.ending-back-line {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 59% 1fr;
+  gap: 11%;
+  inset: 48% 10% 0 4%;
+  color: #e2ac78;
+}
+.ending-back-line span {
+  position: relative;
+  border: solid currentColor;
+  border-width: 0 0 3px 3px;
+  border-bottom-left-radius: 1.6rem;
+}
+.ending-back-line span:last-child {
+  border-width: 0 3px 3px 0;
+  border-radius: 0 0 1.6rem 0;
+}
+.ending-back-line span::after {
+  content: "";
+  position: absolute;
+  inset: auto -4px -6px auto;
+  width: 12px;
+  height: 10px;
+  border: 1px solid currentColor;
+  background: #20392f;
+}
+.ending-back-line span:last-child::after { inset-inline: -4px auto; }
+.ending-test {
+  width: min(100%, 32ch);
+  font: 400 clamp(1.35rem, 2.8vw, 3.2rem)/1.12 var(--serif);
+}
+.ending-reference {
+  color: #bdcbb8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .7rem;
+  margin-top: clamp(.55rem, 1.45vh, 1.15rem);
+  font-size: clamp(.82rem, 1.1vw, 1.02rem);
+}
+
+@media (max-width: 760px) {
+  .prescription-board, .ending-workbench { grid-template-columns: 1fr; }
+  .thursday-register section { grid-template-columns: 1fr 1fr; gap: .68rem 1.1rem; }
+  .thursday-route { grid-column: 1 / -1; }
+  .prescription-board { width: 100%; }
+  .prescription-stub { padding: 16px 20px; }
+  .slide.at-16 .prescription-stub .label { max-width: none; }
+  .at-17 .garment-spread > aside { grid-row: auto; }
+  .at-17 .garment-spread .blank-frame { height: min(33vh, 275px); }
+  .ending-brief { padding-bottom: .5rem; }
+}

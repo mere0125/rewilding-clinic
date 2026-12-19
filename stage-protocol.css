@@ -1,0 +1,200 @@
+/* Booking papers, observation plates and the ward's working instruments. */
+.slide:is(.at-07,.at-09,.at-10,.at-11,.at-12,.at-13,.at-14,.at-16,.at-17,.at-18,.at-19,.at-20) {
+  --protocol-ink: #243830;
+  --protocol-paper: #eef0e4;
+  --protocol-glass: #253c34;
+  --protocol-metal: #8d9f89;
+  --protocol-frame: #4c6357;
+  --protocol-gutter: clamp(12px, 1.8vw, 29px);
+  --clinic-copy: clamp(1rem, 1.45vw, 1.4rem);
+  --clinic-parchment: #f7f1e0;
+  --clinic-green: #d0e4cb;
+}
+
+.slide:is(.at-07,.at-10,.at-11,.at-12,.at-13,.at-18,.at-19,.at-20) {
+  background: radial-gradient(ellipse at 83% 17%, #344b40 0, #1c3029 42%, #13231f 89%);
+}
+
+.slide:is(.at-07,.at-10,.at-11,.at-12,.at-13,.at-14,.at-18,.at-19,.at-20) .leaf-heading h1 {
+  font-size: clamp(2.25rem, min(5.2vw,9.4vh), 5.4rem);
+  line-height: .98;
+}
+
+.slide:is(.at-07,.at-10,.at-11,.at-12,.at-13,.at-14,.at-18,.at-20) .photograph:not(.exposure-second) {
+  outline: 1px solid #a2aea077;
+  outline-offset: 0;
+}
+
+.slide:is(.at-07,.at-10,.at-11,.at-12,.at-13,.at-14,.at-18,.at-20) .photograph img {
+  object-fit: contain;
+}
+
+/* Printed booking records. */
+.at-07 .paper-slips { align-items: stretch; }
+.at-07 .receipt {
+  background: var(--protocol-paper);
+  color: var(--protocol-ink);
+  box-shadow: inset 0 0 0 1px #cad0c0, 4px 5px 0 #7f93828c, 0 15px 27px #101f1a66;
+}
+.at-07 .receipt.waitlist { background: #e9dcc6; color: #452e21; }
+.at-07 .receipt .kicker,
+.at-09 .thursday-register .thursday-label {
+  margin-bottom: .65rem;
+  padding-bottom: .43rem;
+  border-bottom: 1px solid #aab5a2;
+}
+.at-07 .receipt-days span {
+  flex: 1;
+  text-align: center;
+  padding: .3rem .1rem;
+  color: #273c31;
+  background: #d6e3d2;
+}
+.at-07 .booking-lead { align-self: end; }
+.at-07 .room-print .photograph { background: #20332b; }
+.at-09 .thursday-room::after {
+  background: linear-gradient(90deg, #11231be8 8%, #16281f7d 55%, #16261cba), linear-gradient(0deg,#111e17bb,transparent 68%);
+}
+.at-09 .thursday-register {
+  background: #e8dec9;
+  outline: 1px solid #b2bfaa;
+  box-shadow: 0 0 0 5px #3e5446, 0 17px 32px #0c1911a1;
+}
+.at-09 .thursday-register section + section {
+  background: #edf0e1;
+}
+.at-09 .thursday-booked {
+  background: #244e3e;
+  padding-block: clamp(11px, 1.7vh, 21px);
+}
+
+/* Inset media sit in the same metal rails as the ward observation windows. */
+.at-10 .intake-views {
+  background: #23372e;
+  box-shadow: 0 0 0 5px var(--protocol-frame), 0 12px 25px #0f211c88;
+  gap: clamp(6px, .78vw, 12px);
+  block-size: min(56vh, 640px);
+}
+.at-10 .intake-views .photograph { background: #20332b; }
+.at-10 .side-notes .caption-group + .caption-group,
+.at-12 .side-notes .caption-group + .caption-group,
+.at-14 .side-notes .caption-group + .caption-group {
+  border-top: 1px solid #93a58c70;
+  padding-top: clamp(7px, 1.3vh, 14px);
+  margin-top: clamp(7px, 1.3vh, 16px);
+}
+.at-11 .partner-spread,
+.at-18 .timeline-spread { gap: var(--protocol-gutter); }
+.at-11 .partner-spread .photograph,
+.at-18 .timeline-spread .photograph {
+  height: min(41vh, 470px);
+  aspect-ratio: auto;
+  background: #172922;
+}
+.at-11 .partner-spread .caption-group,
+.at-18 .timeline-spread .caption-group {
+  padding-top: .38rem;
+}
+.at-18 .timeline-spread > div:nth-child(2) .photograph {
+  outline-color: #ddb586a8;
+}
+
+@media (min-width: 761px) {
+  .slide.at-12 {
+    align-items: center;
+    grid-template-columns: minmax(216px, .77fr) minmax(0, 1.6fr);
+    gap: clamp(23px, 3.5vw, 63px);
+  }
+  .at-12 .care-print {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: min(65vh, 720px);
+    background: #1b2e27;
+    box-shadow: 0 0 0 5px var(--protocol-frame), 0 14px 34px #0d1d1690;
+  }
+  .at-12::after { content: none; }
+  .at-12 .margin-copy { padding-bottom: 0; }
+}
+
+.slide.at-13 { background: radial-gradient(ellipse at 70% 17%, #4e432e, #28271d 61%, #211e16); }
+.at-13 .kitchen-spread { gap: var(--protocol-gutter); }
+.at-13 .kitchen-spread .photograph {
+  height: min(45vh, 505px);
+  background: #2b251a;
+}
+.at-13 .kitchen-spread aside {
+  align-self: center;
+  border-left: 1px solid #a49b76a3;
+  padding: .3rem 0 .3rem clamp(9px, 1.4vw, 23px);
+}
+.slide.at-14 { background: #dce4d7; }
+.at-14 .section-plates {
+  gap: 5px;
+  padding: 4px;
+  box-shadow: 0 8px 26px #223a2c45;
+}
+.at-14 .section-plates .section-print { background: #eef0e6; }
+
+/* The consent order and the two empty garment image positions. */
+.slide.at-16 { background: radial-gradient(ellipse at 58% 18%, #496155, #243e34 59%, #162d25); }
+.at-16 .case-order-paper {
+  background: linear-gradient(100deg, #fbf5e8, #e8ebdc);
+}
+.at-16 .order-release {
+  background: linear-gradient(125deg, #d1e1c8, #e9eddb);
+}
+.at-16 .order-tank {
+  background:
+    linear-gradient(90deg, #d4ebd2a6 2%, #f4ffedb8 23%, transparent 48%, #32594088 94%),
+    linear-gradient(0deg, #7b9c58 0 65%, #d2e1c8 65%);
+}
+.at-16 .order-tubes span {
+  height: 5px;
+  box-shadow: inset 0 1px 0 #fff7, 0 1px 2px #243e3455;
+}
+.slide.at-17 { background: #dbe4d7; }
+.at-17 .garment-spread .blank-frame {
+  background: #f7f6ec;
+  border: 1px solid #a0af9d;
+  box-shadow: inset 0 0 0 5px #fdfdf7, 3px 4px 0 #637d6c33;
+}
+
+/* The Friday threshold and the physical handover use the same route colors. */
+.at-19 .thermal-plate {
+  background: #e9eddf;
+  color: #243930;
+  box-shadow: 0 0 0 1px #adbaaa, 4px 5px 0 #42594c, 0 13px 32px #10261d80;
+}
+.at-19 .thermal-head .kicker,
+.at-19 .thermal-foot p { color: #3e584b; }
+.at-19 .thermal-foot strong { color: #71552c; }
+.at-19 .thermal-chart { font-variant-numeric: tabular-nums; }
+.at-19 .bar-track {
+  background: repeating-linear-gradient(to right,#bdc8b8 0 1px,transparent 1px 20%), #d3dfd0;
+}
+.at-19 .bar-track::after { background: #76552a; width: 3px; }
+.at-19 .bar.fits { background: #477a62; }
+.at-19 .bar.over { background: #a96445; }
+.at-19 .thermal-row > span:last-child { white-space: nowrap; }
+.at-19 .routing-note { border-left: 1px solid #a8bd9d87; padding-left: clamp(10px, 1.55vw, 26px); }
+.at-20 .thermal-exposure,
+.at-20 :is(.before-record,.after-record) .photograph { background: #172922; }
+.at-20 .thermal-change {
+  padding: .62rem .72rem;
+  margin-top: .48rem;
+  background: #254438;
+  color: #f3f4e7;
+  min-width: 0;
+}
+.at-20 .thermal-change p { text-align: end; }
+
+@media (max-width: 760px) {
+  .at-10 .intake-views { block-size: min(45vh, 410px); }
+  .at-11 .partner-spread .photograph,
+  .at-18 .timeline-spread .photograph { height: min(29vh, 280px); }
+  .at-13 .kitchen-spread .photograph { height: min(35vh, 350px); }
+  .at-12 .care-print img { object-fit: cover; }
+  .at-20 .thermal-change { grid-template-columns: 1fr; }
+  .at-20 .thermal-change p { text-align: start; }
+}
